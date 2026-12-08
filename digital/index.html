@@ -3,7 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital - Soluciones Tecnológicas del Futuro</title>
+    <title>DCEdwin Digital | Agentes IA, Desarrollo Web, Dashboards y Modelado 3D</title>
+    <meta name="description" content="Soluciones tecnológicas aplicadas: Agentes IA por WhatsApp, desarrollo web y AppSheet, dashboards en tiempo real, modelado 3D y servidores NAS en Ibagué, Colombia.">
+    <meta name="theme-color" content="#0a0f1d">
+    <link rel="canonical" href="https://www.dcedwin.com/digital/">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="DCEdwin Digital">
+    <meta property="og:title" content="DCEdwin Digital | Soluciones Tecnológicas e IA para tu Negocio">
+    <meta property="og:description" content="Agentes IA 24/7, sitios web de alto impacto, dashboards de control, modelado 3D e infraestructura TI.">
+    <meta property="og:url" content="https://www.dcedwin.com/digital/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="DCEdwin Digital | Soluciones Tecnológicas e IA">
+    <meta name="twitter:description" content="Impulsamos empresas y proyectos con IA, desarrollo web, dashboards y modelado 3D.">
+
     <style>
         * {
             margin: 0;
@@ -11,769 +27,1600 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #0a0a0a;
-            color: #ffffff;
-            overflow-x: hidden;
+        :root {
+            --bg-primary: #070b14;
+            --bg-card: rgba(15, 23, 42, 0.72);
+            --border-card: rgba(148, 163, 184, 0.18);
+            --cyan: #22d3ee;
+            --emerald: #10b981;
+            --fuchsia: #e879f9;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        html {
             scroll-behavior: smooth;
         }
 
-        /* Animated Background */
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .icon-sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Background */
         .background-animation {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: -2;
-            background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e, #0f3460);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(34, 211, 238, 0.14), transparent 45%),
+                radial-gradient(circle at 82% 75%, rgba(16, 185, 129, 0.14), transparent 45%),
+                linear-gradient(135deg, #070b14 0%, #0f172a 55%, #0c192c 100%);
         }
 
         .floating-particles {
             position: fixed;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: -1;
             pointer-events: none;
+            overflow: hidden;
         }
 
         .particle {
             position: absolute;
-            width: 2px;
-            height: 2px;
-            background: rgba(0, 255, 255, 0.5);
+            width: 3px;
+            height: 3px;
+            background: rgba(34, 211, 238, 0.45);
             border-radius: 50%;
             animation: floatParticle 20s linear infinite;
         }
 
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
         @keyframes floatParticle {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+            12% { opacity: 0.9; }
+            88% { opacity: 0.9; }
+            100% { transform: translateY(-60px) rotate(360deg); opacity: 0; }
         }
 
-        /* Header */
+        /* Header & Unified Nav */
         header {
             position: fixed;
             top: 0;
-            width: 100%;
+            left: 0;
+            right: 0;
             z-index: 1000;
-            backdrop-filter: blur(20px);
-            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(7, 11, 20, 0.86);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
+            transition: background 0.25s ease, border-color 0.25s ease;
+        }
+
+        header.scrolled {
+            background: rgba(7, 11, 20, 0.96);
+            border-bottom-color: rgba(34, 211, 238, 0.28);
         }
 
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 2rem;
-            max-width: 1400px;
+            padding: 0.9rem 1.5rem;
+            max-width: 1280px;
             margin: 0 auto;
+            gap: 1rem;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .home-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .home-badge:hover,
+        .home-badge:focus-visible {
+            transform: scale(1.08);
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
+            outline: 2px solid var(--cyan);
+            outline-offset: 2px;
         }
 
         .logo {
-            font-size: 2rem;
-            font-weight: bold;
-            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            background: linear-gradient(90deg, #ffffff, var(--cyan), var(--emerald));
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: logoGlow 3s ease-in-out infinite;
-        }
-
-        @keyframes logoGlow {
-            0%, 100% { filter: brightness(1) drop-shadow(0 0 10px rgba(0, 255, 255, 0.3)); }
-            50% { filter: brightness(1.2) drop-shadow(0 0 20px rgba(0, 255, 255, 0.6)); }
         }
 
         .nav-menu {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 1.5rem;
+            align-items: center;
         }
 
         .nav-menu a {
-            color: #ffffff;
+            color: #e2e8f0;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 0.94rem;
             position: relative;
-            transition: all 0.3s ease;
+            transition: color 0.2s ease;
         }
 
-        .nav-menu a:hover {
-            color: #00ffff;
-            transform: translateY(-2px);
+        .nav-menu a:hover,
+        .nav-menu a:focus-visible {
+            color: var(--cyan);
+            outline: none;
         }
 
-        .nav-menu a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(45deg, #00ffff, #ff00ff);
-            transition: width 0.3s ease;
+        .nav-menu a.nav-pill {
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            color: #052e16;
+            font-weight: 700;
         }
 
-        .nav-menu a:hover::after {
-            width: 100%;
+        .nav-menu a.nav-pill:hover,
+        .nav-menu a.nav-pill:focus-visible {
+            color: #052e16;
+            filter: brightness(1.08);
         }
 
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            display: flex;
+        .nav-menu a.nav-cross {
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 146, 60, 0.45);
+            color: #fdba74;
+        }
+
+        .nav-menu a.nav-cross:hover {
+            background: rgba(251, 146, 60, 0.14);
+            color: #fed7aa;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            z-index: 10;
-            animation: heroFadeIn 2s ease-out;
-        }
-
-        @keyframes heroFadeIn {
-            0% { opacity: 0; transform: translateY(50px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero h1 {
-            font-size: 4.5rem;
-            font-weight: 900;
-            margin-bottom: 1rem;
-            background: linear-gradient(45deg, #ffffff, #00ffff, #ff00ff);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: textShine 3s ease-in-out infinite;
-        }
-
-        @keyframes textShine {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 3rem;
-            opacity: 0.9;
-            animation: slideUp 1s ease-out 0.5s both;
-        }
-
-        @keyframes slideUp {
-            0% { opacity: 0; transform: translateY(30px); }
-            100% { opacity: 0.9; transform: translateY(0); }
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 1rem 3rem;
-            background: linear-gradient(45deg, #00ffff, #ff00ff);
-            border: none;
-            border-radius: 50px;
-            color: #000;
-            font-weight: bold;
-            font-size: 1.1rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
-            50% { box-shadow: 0 0 40px rgba(0, 255, 255, 0.6), 0 0 60px rgba(255, 0, 255, 0.3); }
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.4);
-        }
-
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transform: rotate(45deg);
-            transition: all 0.5s ease;
-            opacity: 0;
-        }
-
-        .cta-button:hover::before {
-            animation: shimmer 0.6s ease-in-out;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
-            50% { opacity: 1; }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
-        }
-
-        /* Geometric Shapes */
-        .hero-shape {
-            position: absolute;
-            pointer-events: none;
-        }
-
-        .shape-1 {
-            top: 10%;
-            right: 10%;
-            width: 100px;
-            height: 100px;
-            border: 2px solid rgba(0, 255, 255, 0.3);
-            border-radius: 20px;
-            animation: rotate 20s linear infinite, float 6s ease-in-out infinite;
-        }
-
-        .shape-2 {
-            bottom: 15%;
-            left: 8%;
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(45deg, rgba(255, 0, 255, 0.2), rgba(0, 255, 255, 0.2));
-            border-radius: 50%;
-            animation: rotate -15s linear infinite, float 8s ease-in-out infinite reverse;
-        }
-
-        .shape-3 {
-            top: 50%;
-            right: 5%;
-            width: 60px;
-            height: 60px;
-            border: 2px solid rgba(255, 255, 0, 0.4);
-            transform: rotate(45deg);
-            animation: rotate 25s linear infinite, float 7s ease-in-out infinite;
-        }
-
-        @keyframes rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        /* Services Section */
-        .services {
-            padding: 8rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .services h2 {
-            text-align: center;
-            font-size: 3rem;
-            margin-bottom: 4rem;
-            background: linear-gradient(45deg, #ffffff, #00ffff);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .service-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 2rem;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
             cursor: pointer;
         }
 
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
-            transition: left 0.5s ease;
+        .menu-toggle svg {
+            width: 22px;
+            height: 22px;
         }
 
-        .service-card:hover::before {
-            left: 100%;
+        .mobile-drawer {
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem 1.25rem;
+            background: rgba(7, 11, 20, 0.98);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
-        .service-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
-            border-color: rgba(0, 255, 255, 0.3);
+        .mobile-drawer.open {
+            display: flex;
         }
 
-        .service-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(45deg, #00ffff, #ff00ff);
-            border-radius: 15px;
+        .mobile-drawer a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.65rem 0.9rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .mobile-drawer a:hover {
+            background: rgba(34, 211, 238, 0.14);
+            color: var(--cyan);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 92vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1.5rem;
-            font-size: 1.5rem;
-            animation: iconFloat 4s ease-in-out infinite;
+            text-align: center;
+            padding: 7.5rem 1.5rem 4rem;
+            position: relative;
         }
 
-        @keyframes iconFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            25% { transform: translateY(-5px) rotate(2deg); }
-            75% { transform: translateY(5px) rotate(-2deg); }
+        .hero-content {
+            max-width: 840px;
+            z-index: 10;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.28);
+            margin-bottom: 1.35rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 5.2vw, 4.1rem);
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(95deg, #ffffff 0%, #67e8f9 55%, #34d399 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 2.2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.95rem 2rem;
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            border-radius: 999px;
+            color: #052e16;
+            font-weight: 800;
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: 0 12px 32px rgba(34, 211, 238, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .cta-button:hover,
+        .cta-button:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 38px rgba(34, 211, 238, 0.42);
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        .cta-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.95rem 2rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .cta-outline:hover,
+        .cta-outline:focus-visible {
+            background: rgba(34, 211, 238, 0.12);
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            max-width: 680px;
+            margin: 3rem auto 0;
+        }
+
+        .metric-box {
+            padding: 1rem;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .metric-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--cyan);
+        }
+
+        .metric-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Sections */
+        .section {
+            padding: 5.5rem 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--emerald);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 0.85rem;
+            background: linear-gradient(90deg, #ffffff, var(--cyan));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* 4 Strategic Pillars Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.75rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 22px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(34, 211, 238, 0.45);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .service-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(16, 185, 129, 0.2));
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan);
+        }
+
+        .service-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .pillar-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.3);
         }
 
         .service-card h3 {
             font-size: 1.4rem;
-            margin-bottom: 1rem;
-            color: #00ffff;
+            color: #ffffff;
+            margin-bottom: 0.7rem;
         }
 
         .service-card p {
-            opacity: 0.8;
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 1.35rem;
+            font-size: 0.98rem;
         }
 
         .service-features {
             list-style: none;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
+            flex: 1;
+            display: grid;
+            gap: 0.55rem;
         }
 
         .service-features li {
-            padding: 0.3rem 0;
-            color: #00ff88;
             position: relative;
-            padding-left: 20px;
+            padding-left: 1.5rem;
+            color: #e2e8f0;
+            font-size: 0.94rem;
         }
 
         .service-features li::before {
             content: '✓';
             position: absolute;
             left: 0;
-            color: #00ffff;
-            font-weight: bold;
+            color: var(--emerald);
+            font-weight: 800;
         }
 
         .service-buttons {
             display: flex;
-            gap: 1rem;
+            gap: 0.8rem;
             flex-wrap: wrap;
         }
 
-        .btn-primary, .btn-secondary {
-            padding: 0.7rem 1.5rem;
-            border: none;
-            border-radius: 25px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
+        .btn-primary,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.72rem 1.35rem;
+            border-radius: 999px;
+            font-weight: 700;
             font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary svg,
+        .btn-secondary svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
         }
 
         .btn-primary {
-            background: linear-gradient(45deg, #00ffff, #00ff88);
-            color: #000;
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            color: #052e16;
         }
 
-        .btn-primary:hover {
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
+            filter: brightness(1.06);
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
         }
 
         .btn-secondary {
             background: transparent;
-            color: #00ffff;
-            border: 1px solid #00ffff;
+            color: var(--cyan);
+            border: 1px solid rgba(34, 211, 238, 0.5);
         }
 
-        .btn-secondary:hover {
-            background: rgba(0, 255, 255, 0.1);
+        .btn-secondary:hover,
+        .btn-secondary:focus-visible {
+            background: rgba(34, 211, 238, 0.12);
             transform: translateY(-2px);
+            outline: none;
         }
 
-        /* Scroll Indicator */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
+        /* Portfolio / Casos de Éxito */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.75rem;
+        }
+
+        .case-card {
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.6));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 1.85rem;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            gap: 1.2rem;
+        }
+
+        .case-meta {
+            display: flex;
             align-items: center;
-            color: rgba(255, 255, 255, 0.6);
-            animation: bounce 2s ease-in-out infinite;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
         }
 
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0px); }
-            50% { transform: translateX(-50%) translateY(10px); }
+        .case-type {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
         }
 
-        .scroll-indicator::after {
-            content: '↓';
-            font-size: 1.5rem;
-            margin-top: 0.5rem;
+        .case-outcome {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
         }
 
-        /* Mobile Responsive */
+        .case-card h3 {
+            font-size: 1.25rem;
+            color: #ffffff;
+        }
+
+        .case-card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        .case-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .case-tags span {
+            font-size: 0.78rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Contact & Quote Builder */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .contact-panel,
+        .quote-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 22px;
+            padding: 2rem;
+        }
+
+        .contact-panel h3,
+        .quote-panel h3 {
+            font-size: 1.45rem;
+            margin-bottom: 0.75rem;
+            color: #ffffff;
+        }
+
+        .contact-panel p,
+        .quote-panel p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-list {
+            list-style: none;
+            display: grid;
+            gap: 0.9rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #e2e8f0;
+        }
+
+        .contact-list a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-list a:hover {
+            text-decoration: underline;
+        }
+
+        .social-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .social-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.6rem 1.05rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .social-pill svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .social-pill:hover,
+        .social-pill:focus-visible {
+            transform: translateY(-2px);
+            border-color: var(--cyan);
+            background: rgba(34, 211, 238, 0.12);
+            outline: none;
+        }
+
+        .quote-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .quote-form label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 0.35rem;
+        }
+
+        .quote-form input,
+        .quote-form select,
+        .quote-form textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(7, 11, 20, 0.85);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .quote-form input:focus,
+        .quote-form select:focus,
+        .quote-form textarea:focus {
+            outline: none;
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+        }
+
+        .quote-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .quote-status {
+            font-size: 0.88rem;
+            color: #6ee7b7;
+            min-height: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(5, 8, 15, 0.96);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3.5rem 1.5rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--cyan);
+            font-size: 1.05rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-section p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .footer-section ul a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+        }
+
+        .footer-section ul a:hover {
+            color: var(--cyan);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 2rem auto 0;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.86rem;
+            color: #94a3b8;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal button {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 0.86rem;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-legal button:hover {
+            color: var(--cyan);
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(2, 6, 23, 0.82);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 560px;
+            background: #0f172a;
+            border: 1px solid rgba(34, 211, 238, 0.32);
+            border-radius: 20px;
+            padding: 1.75rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+            color: #ffffff;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .demo-chat-log {
+            background: rgba(7, 11, 20, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 1rem;
+            min-height: 180px;
+            max-height: 260px;
+            overflow-y: auto;
+            display: grid;
+            gap: 0.7rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .chat-msg {
+            padding: 0.65rem 0.9rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            max-width: 88%;
+        }
+
+        .chat-msg.bot {
+            background: rgba(34, 211, 238, 0.14);
+            border: 1px solid rgba(34, 211, 238, 0.25);
+            color: #e2e8f0;
+            justify-self: start;
+        }
+
+        .chat-msg.user {
+            background: rgba(16, 185, 129, 0.22);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #ffffff;
+            justify-self: end;
+        }
+
+        .demo-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-prompt-btn {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #e2e8f0;
+            padding: 0.45rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .demo-prompt-btn:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        @media (max-width: 920px) {
+            .services-grid,
+            .portfolio-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 768px) {
             .nav-menu {
                 display: none;
             }
 
-            .hero h1 {
-                font-size: 2.5rem;
+            .menu-toggle {
+                display: inline-flex;
             }
 
-            .hero p {
-                font-size: 1.2rem;
-            }
-
-            .services-grid {
+            .hero-metrics {
                 grid-template-columns: 1fr;
             }
 
             .service-buttons {
-                justify-content: center;
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
             }
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
+        @media (prefers-reduced-motion: reduce) {
+            .floating-particles {
+                display: none;
+            }
 
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-        }
+            html {
+                scroll-behavior: auto;
+            }
 
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(45deg, #00ffff, #ff00ff);
-            border-radius: 10px;
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Animated Background -->
-    <div class="background-animation"></div>
-    <div class="floating-particles" id="particles"></div>
+    <!-- SVG Sprite with Official WhatsApp, Facebook, Instagram & UI Icons -->
+    <svg aria-hidden="true" class="icon-sprite">
+        <defs>
+            <radialGradient id="ig-brand-grad" cx="30%" cy="107%" r="150%">
+                <stop offset="0%" stop-color="#fdf497"/>
+                <stop offset="5%" stop-color="#fdf497"/>
+                <stop offset="45%" stop-color="#fd5949"/>
+                <stop offset="60%" stop-color="#d6249f"/>
+                <stop offset="90%" stop-color="#285AEB"/>
+            </radialGradient>
+        </defs>
+        <symbol id="icon-whatsapp" viewBox="-1 -1 26 26">
+            <path fill="#25D366" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round" paint-order="stroke" d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5L2 22l5.156-1.344c1.469.797 3.141 1.219 4.875 1.219 5.516 0 9.969-4.453 9.969-9.969C22 6.453 17.547 2 12.031 2z"/>
+            <path fill="#ffffff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        </symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+            <path fill="#ffffff" d="M16.671 15.396l.532-3.47h-3.328v-2.25c0-.949.465-1.874 1.956-1.874h1.513V4.849s-1.374-.235-2.686-.235c-2.741 0-4.533 1.662-4.533 4.669v2.643H7.078v3.47h3.047v8.457A12 12 0 0 0 12 24a12 12 0 0 0 1.875-.147v-8.457h2.796z"/>
+        </symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24">
+            <rect x="0" y="0" width="24" height="24" rx="6" fill="url(#ig-brand-grad)"/>
+            <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3.6" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+            <circle cx="16.4" cy="7.6" r="1.1" fill="#ffffff"/>
+        </symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+        </symbol>
+        <symbol id="icon-ai" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
+        </symbol>
+        <symbol id="icon-web" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6zm0 4h18M9 14l-2 2 2 2m6-4l2 2-2 2"/>
+        </symbol>
+        <symbol id="icon-cube" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2zm0 20V11m8-4.5L12 11 4 6.5"/>
+        </symbol>
+        <symbol id="icon-server" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm0 10a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4zm4-8h.01M8 17h.01"/>
+        </symbol>
+    </svg>
 
-    <!-- Header -->
-    <header>
-        <nav>
-            <div class="logo">DIGITAL</div>
+    <div class="background-animation" aria-hidden="true"></div>
+    <div class="floating-particles" id="particles" aria-hidden="true"></div>
+
+    <!-- Unified Header -->
+    <header id="mainHeader">
+        <nav aria-label="Navegación principal">
+            <div class="brand-group">
+                <a href="https://www.dcedwin.com/" class="home-badge" title="Volver al inicio DCEdwin" aria-label="Volver al inicio DCEdwin">DC</a>
+                <a href="#inicio" class="logo">DCEdwin DIGITAL</a>
+            </div>
             <ul class="nav-menu">
                 <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#servicios">Soluciones</a></li>
+                <li><a href="#portfolio">Casos de Éxito</a></li>
+                <li><a href="./Price.html">Planes</a></li>
+                <li><a href="https://constructor.dcedwin.com/" class="nav-cross">Constructor</a></li>
+                <li><a href="#contacto" class="nav-pill">Cotizar</a></li>
             </ul>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú de navegación">
+                <svg aria-hidden="true"><use href="#icon-menu"/></svg>
+            </button>
         </nav>
+        <div class="mobile-drawer" id="mobileNav">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Soluciones</a>
+            <a href="#portfolio">Casos de Éxito</a>
+            <a href="./Price.html">Planes Digitales</a>
+            <a href="#contacto">Contacto y Cotizador</a>
+            <a href="https://constructor.dcedwin.com/">Ir a División Constructor</a>
+            <a href="https://www.dcedwin.com/">Inicio DCEdwin</a>
+        </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="inicio">
-        <div class="hero-content">
-            <h1>Soluciones Tecnológicas del Futuro</h1>
-            <p>Impulsamos tu negocio con tecnología de vanguardia e innovación sin límites</p>
-            <a href="#servicios" class="cta-button">Explorar Servicios</a>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Tecnología Aplicada · Ibagué, Colombia</span>
+                <h1>Soluciones Digitales e IA que Convierten y Automatizan</h1>
+                <p>Diseñamos agentes conversacionales, sitios web de alto impacto, dashboards de control en tiempo real y modelado 3D para empresas y proyectos de ingeniería.</p>
+                <div class="hero-actions">
+                    <a href="#servicios" class="cta-button">Explorar Soluciones</a>
+                    <a href="./Price.html" class="cta-outline">Ver Planes desde $55 USD</a>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric-box">
+                        <div class="metric-value">24/7</div>
+                        <div class="metric-label">Atención con Agentes IA</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">4 Pilares</div>
+                        <div class="metric-label">IA, Web, 3D e Infraestructura</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">Integración a tu operación</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Strategic Pillars Section -->
+        <section class="section" id="servicios">
+            <div class="section-header">
+                <span class="section-kicker">Propuesta de Alto Valor</span>
+                <h2>4 Pilares Tecnológicos</h2>
+                <p>Enfoque claro y sin distracciones: implementamos herramientas concretas para captar clientes, automatizar tareas y controlar tu operación.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Pilar 1 -->
+                <article class="service-card">
+                    <div class="card-top">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg><use href="#icon-ai"/></svg>
+                        </div>
+                        <span class="pillar-tag">Producto Estrella</span>
+                    </div>
+                    <h3>Agentes de IA &amp; Automatización</h3>
+                    <p>Asistentes inteligentes para WhatsApp y web entrenados con tu negocio, junto a automatización de procesos repetitivos y correos corporativos.</p>
+                    <ul class="service-features">
+                        <li>Agentes IA conversacionales con Gemini y WhatsApp 24/7</li>
+                        <li>Automatización de reportes, flujos y seguimiento de leads</li>
+                        <li>Correos profesionales configurados con asistencia IA</li>
+                        <li>Integración con hojas de cálculo, formularios y CRM</li>
+                    </ul>
+                    <div class="service-buttons">
+                        <button type="button" class="btn-primary" id="openAiDemoBtn">Probar Demo de IA</button>
+                        <a href="https://wa.me/573144290830?text=Hola%20DCEdwin%20Digital,%20me%20interesa%20implementar%20un%20Agente%20de%20IA%20y%20automatizaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                            Crear Mi Agente
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Pilar 2 -->
+                <article class="service-card">
+                    <div class="card-top">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg><use href="#icon-web"/></svg>
+                        </div>
+                        <span class="pillar-tag">Web &amp; Datos</span>
+                    </div>
+                    <h3>Desarrollo Web, Apps &amp; Dashboards</h3>
+                    <p>Sitios web rápidos orientados a conversión, aplicaciones móviles internas en AppSheet y tableros ejecutivos en tiempo real.</p>
+                    <ul class="service-features">
+                        <li>Landing pages y sitios corporativos responsivos</li>
+                        <li>Dashboards interactivos conectados a datos en vivo</li>
+                        <li>Apps empresariales en AppSheet sin fricción</li>
+                        <li>Dominio, hosting SSL y mantenimiento mensual</li>
+                    </ul>
+                    <div class="service-buttons">
+                        <a href="./Price.html" class="btn-primary">Ver Planes y Precios</a>
+                        <a href="#contacto" class="btn-secondary" data-preset="Desarrollo Web / Dashboard">Cotizar a Medida</a>
+                    </div>
+                </article>
+
+                <!-- Pilar 3 -->
+                <article class="service-card">
+                    <div class="card-top">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg><use href="#icon-cube"/></svg>
+                        </div>
+                        <span class="pillar-tag">Visual &amp; Marca</span>
+                    </div>
+                    <h3>Modelado 3D &amp; Presencia Digital</h3>
+                    <p>Visualización arquitectónica realista, prototipado 3D de productos y estrategia visual para destacar en redes sociales.</p>
+                    <ul class="service-features">
+                        <li>Renders arquitectónicos para proyectos y viviendas</li>
+                        <li>Modelado 3D de productos y prototipos digitales</li>
+                        <li>Contenido visual con IA y edición profesional</li>
+                        <li>Gestión de marca y pauta en Instagram y Facebook</li>
+                    </ul>
+                    <div class="service-buttons">
+                        <a href="https://wa.me/573144290830?text=Hola%20DCEdwin%20Digital,%20deseo%20cotizar%20un%20proyecto%20de%20Modelado%203D%20o%20Presencia%20Digital" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                            <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                            Cotizar Modelo 3D
+                        </a>
+                        <a href="#portfolio" class="btn-secondary">Ver Casos de Éxito</a>
+                    </div>
+                </article>
+
+                <!-- Pilar 4 -->
+                <article class="service-card">
+                    <div class="card-top">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg><use href="#icon-server"/></svg>
+                        </div>
+                        <span class="pillar-tag">Continuidad TI</span>
+                    </div>
+                    <h3>Nube Privada (NAS), Redes &amp; Soporte</h3>
+                    <p>Infraestructura confiable para tu empresa: almacenamiento autohospedado, redes WiFi estables, soporte técnico y capacitación de equipo.</p>
+                    <ul class="service-features">
+                        <li>Servidores NAS privados y copias de respaldo automáticas</li>
+                        <li>Diseño de redes y cobertura WiFi empresarial</li>
+                        <li>Soporte técnico remoto, mantenimiento y hardware</li>
+                        <li>Capacitación práctica en seguridad digital y ofimática</li>
+                    </ul>
+                    <div class="service-buttons">
+                        <a href="https://wa.me/573144290830?text=Hola%20DCEdwin%20Digital,%20necesito%20asesor%C3%ADa%20en%20Nube%20NAS,%20redes%20o%20soporte%20t%C3%A9cnico" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                            <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                            Solicitar Asesoría
+                        </a>
+                        <a href="#contacto" class="btn-secondary" data-preset="Infraestructura NAS y Soporte TI">Agendar Revisión</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Portfolio / Casos de Éxito Section -->
+        <section class="section" id="portfolio">
+            <div class="section-header">
+                <span class="section-kicker">Soluciones Implementadas</span>
+                <h2>Casos de Éxito &amp; Capacidades</h2>
+                <p>Así conectamos tecnología aplicada con resultados reales en ventas, control de obra y presencia comercial.</p>
+            </div>
+
+            <div class="portfolio-grid">
+                <article class="case-card">
+                    <div>
+                        <div class="case-meta">
+                            <span class="case-type">IA &amp; Automatización</span>
+                            <span class="case-outcome">Respuesta &lt; 5 seg</span>
+                        </div>
+                        <h3>Asistente Comercial WhatsApp + Gemini</h3>
+                        <p>Atención automatizada 24/7 que responde preguntas frecuentes, califica prospectos según presupuesto y agenda asesorías directamente con tu equipo.</p>
+                    </div>
+                    <div class="case-tags">
+                        <span>WhatsApp Business</span>
+                        <span>IA Conversacional</span>
+                        <span>Registro de Leads</span>
+                    </div>
+                </article>
+
+                <article class="case-card">
+                    <div>
+                        <div class="case-meta">
+                            <span class="case-type">Sinergia Civil + Digital</span>
+                            <span class="case-outcome">Control en tiempo real</span>
+                        </div>
+                        <h3>Dashboard Ejecutivo de Estimación de Obras</h3>
+                        <p>Panel web conectado en vivo a hojas de cálculo con filtros instantáneos, métricas por contratista general, cronograma mensual y acceso ordenado a planos.</p>
+                    </div>
+                    <div class="case-tags">
+                        <span>Analítica Visual</span>
+                        <span>Google Workspace</span>
+                        <span>Ingeniería Civil</span>
+                    </div>
+                </article>
+
+                <article class="case-card">
+                    <div>
+                        <div class="case-meta">
+                            <span class="case-type">Web &amp; Conversión</span>
+                            <span class="case-outcome">Planes desde $55 USD</span>
+                        </div>
+                        <h3>Sitios Web &amp; Catálogos de Conversión Directa</h3>
+                        <p>Páginas ligeras optimizadas para móviles, buscadores (SEO local) y enlaces compartibles por WhatsApp, integradas con correo corporativo profesional.</p>
+                    </div>
+                    <div class="case-tags">
+                        <span>Diseño Responsivo</span>
+                        <span>SEO Técnico</span>
+                        <span>WhatsApp Directo</span>
+                    </div>
+                </article>
+
+                <article class="case-card">
+                    <div>
+                        <div class="case-meta">
+                            <span class="case-type">3D &amp; Arquitectura</span>
+                            <span class="case-outcome">Renders HD</span>
+                        </div>
+                        <h3>Visualización 3D Campestre &amp; Producto</h3>
+                        <p>Modelado digital previo a obra o fabricación para validar acabados, iluminación y distribución espacial con clientes antes de invertir en ejecución.</p>
+                    </div>
+                    <div class="case-tags">
+                        <span>Modelado 3D</span>
+                        <span>Renders Fotorrealistas</span>
+                        <span>Prototipado</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact & Interactive Quote Builder -->
+        <section class="section" id="contacto">
+            <div class="section-header">
+                <span class="section-kicker">Hablemos de tu Proyecto</span>
+                <h2>Contacto Directo y Cotizador</h2>
+                <p>Sin formularios sin respuesta: arma tu solicitud aquí y envíala directo a nuestro WhatsApp o correo oficial.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-panel">
+                    <h3>Canales Oficiales</h3>
+                    <p>Atendemos proyectos en Ibagué, Tolima y clientes remotos en toda Colombia y el exterior.</p>
+                    <ul class="contact-list">
+                        <li><strong>Correo:</strong> <a href="mailto:digital@dcedwin.com">digital@dcedwin.com</a></li>
+                        <li><strong>Teléfono / WhatsApp:</strong> <a href="tel:+573144290830">+57 314 429 0830</a></li>
+                        <li><strong>Ubicación:</strong> <span>Ibagué, Tolima, Colombia</span></li>
+                        <li><strong>División Ingeniería:</strong> <a href="https://constructor.dcedwin.com/">constructor.dcedwin.com</a></li>
+                    </ul>
+                    <div class="social-row">
+                        <a href="https://wa.me/573144290830" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="WhatsApp oficial">
+                            <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram oficial">
+                            <svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook oficial">
+                            <svg aria-hidden="true"><use href="#icon-facebook"/></svg>
+                            <span>Facebook</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="quote-panel">
+                    <h3>Cotizador Rápido</h3>
+                    <p>Selecciona el servicio y describe brevemente tu necesidad para iniciar conversación inmediata.</p>
+                    <form class="quote-form" id="quoteForm">
+                        <div>
+                            <label for="leadName">Tu nombre o empresa</label>
+                            <input type="text" id="leadName" required placeholder="Ej. Carlos Pérez / Constructora XYZ">
+                        </div>
+                        <div>
+                            <label for="leadService">Servicio de interés</label>
+                            <select id="leadService">
+                                <option value="Agente IA & Automatización">Agente IA &amp; Automatización</option>
+                                <option value="Desarrollo Web / Dashboard">Desarrollo Web / Dashboard</option>
+                                <option value="Plan Digital (Profesional / Empresarial / Corporación)">Plan Digital (Mensual / Anual)</option>
+                                <option value="Modelado 3D & Presencia Digital">Modelado 3D &amp; Presencia Digital</option>
+                                <option value="Infraestructura NAS y Soporte TI">Infraestructura NAS y Soporte TI</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="leadDetails">¿Qué deseas lograr?</label>
+                            <textarea id="leadDetails" rows="3" required placeholder="Cuéntanos brevemente tu objetivo, plazo o requerimientos..."></textarea>
+                        </div>
+                        <div class="quote-actions">
+                            <button type="submit" class="btn-primary">
+                                <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                                Enviar por WhatsApp
+                            </button>
+                            <button type="button" class="btn-secondary" id="sendEmailBtn">Enviar por Correo</button>
+                        </div>
+                        <div class="quote-status" id="quoteStatus" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>DCEdwin Digital</h4>
+                <p>Soluciones tecnológicas aplicadas: IA, desarrollo web, analítica en tiempo real y modelado 3D desde Colombia.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#servicios">Soluciones</a></li>
+                    <li><a href="#portfolio">Casos de Éxito</a></li>
+                    <li><a href="./Price.html">Planes Digitales</a></li>
+                    <li><a href="https://constructor.dcedwin.com/">División Constructor</a></li>
+                    <li><a href="https://www.dcedwin.com/">Inicio DCEdwin</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="mailto:digital@dcedwin.com">digital@dcedwin.com</a></li>
+                    <li><a href="tel:+573144290830">+57 314 429 0830</a></li>
+                    <li>Ibagué, Tolima, Colombia</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Oficiales</h4>
+                <div class="social-row">
+                    <a href="https://wa.me/573144290830" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="WhatsApp">
+                        <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram">
+                        <svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook">
+                        <svg aria-hidden="true"><use href="#icon-facebook"/></svg>
+                    </a>
+                </div>
+            </div>
         </div>
-
-        <!-- Geometric Shapes -->
-        <div class="hero-shape shape-1"></div>
-        <div class="hero-shape shape-2"></div>
-        <div class="hero-shape shape-3"></div>
-
-        <div class="scroll-indicator">
-            <span>Desliza</span>
+        <div class="footer-bottom">
+            <p>&copy; 2026 DCEdwin Digital. Todos los derechos reservados.</p>
+            <div class="footer-legal">
+                <button type="button" data-legal="privacy">Política de Privacidad</button>
+                <button type="button" data-legal="terms">Términos y Condiciones</button>
+                <button type="button" data-legal="notice">Aviso Legal</button>
+            </div>
         </div>
-    </section>
+    </footer>
 
-    <!-- Services Section -->
-    <section class="services" id="servicios">
-        <h2>Nuestros Servicios</h2>
-        <div class="services-grid">
-            
-            <div class="service-card">
-                <div class="service-icon">🌐</div>
-                <h3>Desarrollo Web & Apps</h3>
-                <p>Creamos sitios web desde básicos hasta complejos, adaptados a tus necesidades específicas.</p>
-                <ul class="service-features">
-                    <li>Páginas web responsivas</li>
-                    <li>Desarrollo personalizado</li>
-                    <li>Apps en AppSheet</li>
-                    <li>Integración con bases de datos</li>
-                </ul>
-                <div class="service-buttons">
-                    <a href="#" class="btn-primary">Solicitar Cotización</a>
-                    <a href="#" class="btn-secondary">Ver Portfolio</a>
-                </div>
+    <!-- Interactive AI Demo Modal -->
+    <div class="modal-backdrop" id="aiDemoModal" role="dialog" aria-modal="true" aria-labelledby="aiDemoTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="aiDemoTitle">Demo Interactiva — Agente IA DCEdwin</h3>
+                <button type="button" class="modal-close" id="closeAiDemoBtn" aria-label="Cerrar demo">&times;</button>
             </div>
-
-            <div class="service-card">
-                <div class="service-icon">📧</div>
-                <h3>Comunicaciones Profesionales</h3>
-                <p>Correos profesionales y sistemas de comunicación inteligente con IA.</p>
-                <ul class="service-features">
-                    <li>Correos profesionales</li>
-                    <li>Gmail con IA (Gemini)</li>
-                    <li>Agentes IA conversacional</li>
-                    <li>Atención automática 24/7</li>
-                </ul>
-                <div class="service-buttons">
-                    <a href="#" class="btn-primary">Configurar Email</a>
-                    <a href="#" class="btn-secondary">Demo IA Conversacional</a>
-                </div>
+            <div class="demo-chat-log" id="demoChatLog">
+                <div class="chat-msg bot">¡Hola! Soy el asistente de demostración de DCEdwin Digital. Selecciona una consulta rápida para ver cómo atiende un Agente IA a tus clientes 24/7:</div>
             </div>
-
-            <div class="service-card">
-                <div class="service-icon">☁️</div>
-                <h3>Almacenamiento & Servidores</h3>
-                <p>Soluciones de almacenamiento seguro y accesible desde cualquier lugar.</p>
-                <ul class="service-features">
-                    <li>Servidores NAS personalizados</li>
-                    <li>Nube autohospedada</li>
-                    <li>Backup automático</li>
-                    <li>Acceso remoto seguro</li>
-                </ul>
-                <div class="service-buttons">
-                    <a href="#" class="btn-primary">Calcular Necesidades</a>
-                    <a href="#" class="btn-secondary">Asesoría Personalizada</a>
-                </div>
+            <div class="demo-prompts">
+                <button type="button" class="demo-prompt-btn" data-q="planes">¿Qué planes web tienen?</button>
+                <button type="button" class="demo-prompt-btn" data-q="whatsapp">¿Cómo funciona el agente en WhatsApp?</button>
+                <button type="button" class="demo-prompt-btn" data-q="dashboard">¿Pueden hacer un dashboard para mi empresa?</button>
+                <button type="button" class="demo-prompt-btn" data-q="tiempo">¿Cuánto tarda la implementación?</button>
             </div>
-
-            <div class="service-card">
-                <div class="service-icon">⚡</div>
-                <h3>Automatización & Productividad</h3>
-                <p>Automatizamos tareas repetitivas para optimizar tu tiempo y recursos.</p>
-                <ul class="service-features">
-                    <li>Scripts y macros personalizados</li>
-                    <li>Automatización de oficina</li>
-                    <li>Integración de sistemas</li>
-                    <li>Optimización de workflows</li>
-                </ul>
-                <div class="service-buttons">
-                    <a href="#" class="btn-primary">Analizar Procesos</a>
-                    <a href="#" class="btn-secondary">Ver Casos de Éxito</a>
-                </div>
+            <div class="service-buttons">
+                <a href="https://wa.me/573144290830?text=Hola,%20prob%C3%A9%20la%20demo%20de%20IA%20en%20la%20web%20y%20quiero%20cotizar%20un%20Agente%20IA%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                    Implementar en Mi Negocio
+                </a>
+                <a href="./Price.html" class="btn-secondary">Ver Planes</a>
             </div>
-
-            <div class="service-card">
-                <div class="service-icon">🤖</div>
-                <h3>Inteligencia Artificial</h3>
-                <p>Implementamos IA para revolucionar tus procesos de negocio.</p>
-                <ul class="service-features">
-                    <li>Agentes IA conversacional</li>
-                    <li>Generación de contenido</li>
-                    <li>Análisis predictivo</li>
-                    <li>Automatización inteligente</li>
-                </ul>
-                <div class="service-buttons">
-                    <a href="#" class="btn-primary">Demo de IA</a>
-                    <a href="#" class="btn-secondary">Crear Mi Agente IA</a>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">📱</div>
-                <h3>Marketing Digital</h3>
-                <p>Potencia tu presencia digital con contenido profesional y estrategias efectivas.</p>
-                <ul class="service-features">
-                    <li>Community Manager</li>
-                    <li>Contenido visual con IA</li>
-                    <li>Edición fotográfica</li>
-                    <li>Estrategia de redes sociales</li>
-                </ul>
-                <div class="service-buttons">
-                    <a href="#" class="btn-primary">Auditoría Gratuita</a>
-                    <a href="#" class="btn-secondary">Ver Planes</a>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🛠️</div>
-                <h3>Soporte Técnico</h3>
-                <p>Mantenimiento y soporte técnico integral para todos tus equipos.</p>
-                <ul class="service-features">
-                    <li>Asistencia remota</li>
-                    <li>Instalación de software/SO</li>
-                    <li>Recuperación de archivos</li>
-                    <li>Mantenimiento preventivo</li>
-                </ul>
-                <div class="service-buttons">
-                    <a href="#" class="btn-primary">Soporte Inmediato</a>
-                    <a href="#" class="btn-secondary">Agendar Mantenimiento</a>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🎨</div>
-                <h3>Modelado 3D</h3>
-                <p>Damos vida a tus ideas con modelos 3D profesionales y realistas.</p>
-                <ul class="service-features">
-                    <li>Modelado de productos</li>
-                    <li>Prototipado digital</li>
-                    <li>Renderizado fotorrealista</li>
-                    <li>Visualización arquitectónica</li>
-                </ul>
-                <div class="service-buttons">
-                    <a href="#" class="btn-primary">Cotizar Modelo 3D</a>
-                    <a href="#" class="btn-secondary">Ver Galería 3D</a>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🎓</div>
-                <h3>Capacitación & Formación</h3>
-                <p>Formación personalizada para dominar las tecnologías de tu negocio.</p>
-                <ul class="service-features">
-                    <li>Ofimática (Office Suite)</li>
-                    <li>Seguridad digital</li>
-                    <li>Manejo de redes sociales</li>
-                    <li>Tecnologías específicas</li>
-                </ul>
-                <div class="service-buttons">
-                    <a href="#" class="btn-primary">Ver Cursos</a>
-                    <a href="#" class="btn-secondary">Agendar Clase</a>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🔧</div>
-                <h3>Infraestructura & Venta</h3>
-                <p>Configuración de redes y venta de equipos tecnológicos de calidad.</p>
-                <ul class="service-features">
-                    <li>Configuración de redes</li>
-                    <li>Instalación WiFi profesional</li>
-                    <li>Venta de equipos</li>
-                    <li>Asesoría en hardware</li>
-                </ul>
-                <div class="service-buttons">
-                    <a href="#" class="btn-primary">Evaluar Mi Red</a>
-                    <a href="#" class="btn-secondary">Catálogo de Productos</a>
-                </div>
-            </div>
-
         </div>
-    </section>
+    </div>
+
+    <!-- Legal Modal -->
+    <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="legalModalTitle">Información Legal</h3>
+                <button type="button" class="modal-close" id="closeLegalBtn" aria-label="Cerrar aviso legal">&times;</button>
+            </div>
+            <p id="legalModalBody" style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7;"></p>
+        </div>
+    </div>
 
     <script>
-        // Create floating particles
-        function createParticles() {
-            const particlesContainer = document.getElementById('particles');
-            const particleCount = 50;
+        // Mobile Drawer
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        menuToggle.addEventListener('click', () => {
+            const open = mobileNav.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(open));
+        });
 
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Header scroll state
+        const mainHeader = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            mainHeader.classList.toggle('scrolled', window.scrollY > 60);
+        }, { passive: true });
+
+        // Particles respecting reduced motion
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReducedMotion) {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = window.innerWidth <= 768 ? 8 : 20;
             for (let i = 0; i < particleCount; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 20 + 's';
-                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particle.style.left = (Math.random() * 100) + '%';
+                particle.style.animationDelay = (Math.random() * 16) + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 14) + 's';
                 particlesContainer.appendChild(particle);
             }
         }
 
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
+        // Preset service selection when clicking Cotizar links
+        document.querySelectorAll('[data-preset]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const select = document.getElementById('leadService');
+                if (select) select.value = btn.dataset.preset;
             });
         });
 
-        // Header scroll effect
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(10, 10, 10, 0.95)';
-                header.style.borderBottomColor = 'rgba(0, 255, 255, 0.2)';
-            } else {
-                header.style.background = 'rgba(10, 10, 10, 0.8)';
-                header.style.borderBottomColor = 'rgba(255, 255, 255, 0.1)';
+        // Interactive Quote Builder -> WhatsApp or Email
+        const quoteForm = document.getElementById('quoteForm');
+        const quoteStatus = document.getElementById('quoteStatus');
+
+        function buildQuoteMessage() {
+            const name = document.getElementById('leadName').value.trim();
+            const service = document.getElementById('leadService').value;
+            const details = document.getElementById('leadDetails').value.trim();
+            return {
+                name,
+                service,
+                details,
+                text: `Hola DCEdwin Digital, soy ${name}. Me interesa: ${service}. Detalles: ${details}`
+            };
+        }
+
+        quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const payload = buildQuoteMessage();
+            const waUrl = `https://wa.me/573144290830?text=${encodeURIComponent(payload.text)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            quoteStatus.textContent = 'Se abrió WhatsApp con tu cotización prellenada.';
+        });
+
+        document.getElementById('sendEmailBtn').addEventListener('click', () => {
+            if (!quoteForm.reportValidity()) return;
+            const payload = buildQuoteMessage();
+            const subject = `Cotización DCEdwin Digital - ${payload.service}`;
+            window.location.href = `mailto:digital@dcedwin.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(payload.text)}`;
+            quoteStatus.textContent = 'Abriendo tu cliente de correo hacia digital@dcedwin.com...';
+        });
+
+        // Interactive AI Demo Modal
+        const aiDemoModal = document.getElementById('aiDemoModal');
+        const demoChatLog = document.getElementById('demoChatLog');
+        const demoAnswers = {
+            planes: {
+                q: '¿Qué planes web tienen?',
+                a: 'Contamos con Plan Profesional ($55 USD/mes o $500 USD/año), Plan Empresarial ($80 USD/mes o $750 USD/año con Chatbot WhatsApp) y Plan Corporación a medida con Agente IA.'
+            },
+            whatsapp: {
+                q: '¿Cómo funciona el agente en WhatsApp?',
+                a: 'Se conecta con tu información de productos, precios y horarios para responder 24/7 con lenguaje natural, calificar clientes interesados y registrar datos automáticamente.'
+            },
+            dashboard: {
+                q: '¿Pueden hacer un dashboard para mi empresa?',
+                a: 'Sí. Conectamos tus hojas de cálculo o bases de datos a tableros web privados con búsqueda instantánea, gráficos interactivos y seguimiento de proyectos.'
+            },
+            tiempo: {
+                q: '¿Cuánto tarda la implementación?',
+                a: 'Una landing page o agente inicial puede estar listo entre 5 y 10 días hábiles; dashboards y proyectos a medida se entregan por hitos semanales.'
             }
-        });
-
-        // Service card hover effects with mouse tracking
-        document.querySelectorAll('.service-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                const rotateX = (y - centerY) / 10;
-                const rotateY = (centerX - x) / 10;
-                
-                card.style.transform = `translateY(-10px) scale(1.02) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-            });
-            
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'translateY(0) scale(1) perspective(1000px) rotateX(0deg) rotateY(0deg)';
-            });
-        });
-
-        // Initialize particles
-        createParticles();
-
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
         };
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+        function openModal(modal) {
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
 
-        // Observe service cards for animation
-        document.querySelectorAll('.service-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(card);
+        function closeModal(modal) {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('openAiDemoBtn').addEventListener('click', () => openModal(aiDemoModal));
+        document.getElementById('closeAiDemoBtn').addEventListener('click', () => closeModal(aiDemoModal));
+
+        document.querySelectorAll('.demo-prompt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const entry = demoAnswers[btn.dataset.q];
+                if (!entry) return;
+                const userEl = document.createElement('div');
+                userEl.className = 'chat-msg user';
+                userEl.textContent = entry.q;
+                const botEl = document.createElement('div');
+                botEl.className = 'chat-msg bot';
+                botEl.textContent = entry.a;
+                demoChatLog.appendChild(userEl);
+                demoChatLog.appendChild(botEl);
+                demoChatLog.scrollTop = demoChatLog.scrollHeight;
+            });
+        });
+
+        // Legal Modal
+        const legalModal = document.getElementById('legalModal');
+        const legalTitle = document.getElementById('legalModalTitle');
+        const legalBody = document.getElementById('legalModalBody');
+        const legalContent = {
+            privacy: {
+                title: 'Política de Privacidad',
+                body: 'DCEdwin Digital recopila únicamente los datos de contacto que envías voluntariamente mediante WhatsApp o correo electrónico (digital@dcedwin.com) para responder solicitudes de cotización, soporte técnico y prestación de servicios. No vendemos ni cedemos datos personales a terceros.'
+            },
+            terms: {
+                title: 'Términos y Condiciones',
+                body: 'Los alcances, entregables, plazos y tarifas de desarrollo web, agentes de IA, modelado 3D o infraestructura se acuerdan por escrito antes de iniciar cada proyecto. Los planes recurrentes incluyen soporte y renovación según el periodo contratado (mensual o anual).'
+            },
+            notice: {
+                title: 'Aviso Legal',
+                body: 'DCEdwin — Ingeniería Civil y Soluciones Digitales. Operado desde Ibagué, Tolima, Colombia. Contacto oficial: digital@dcedwin.com | +57 314 429 0830.'
+            }
+        };
+
+        document.querySelectorAll('[data-legal]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = legalContent[btn.dataset.legal];
+                if (!item) return;
+                legalTitle.textContent = item.title;
+                legalBody.textContent = item.body;
+                openModal(legalModal);
+            });
+        });
+
+        document.getElementById('closeLegalBtn').addEventListener('click', () => closeModal(legalModal));
+
+        [aiDemoModal, legalModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal(modal);
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal(aiDemoModal);
+                closeModal(legalModal);
+            }
         });
     </script>
 </body>

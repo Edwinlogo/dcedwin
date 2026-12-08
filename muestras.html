@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muestras de Menú (7 Propuestas) | DCEdwin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #070b14;
+            --panel-bg: rgba(15, 23, 42, 0.9);
+            --border: rgba(148, 163, 184, 0.2);
+            --cyan: #22d3ee;
+            --emerald: #10b981;
+            --orange: #fb923c;
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .icon-sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Top Showcase Controls */
+        .showcase-header {
+            background: rgba(11, 17, 32, 0.95);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            backdrop-filter: blur(12px);
+        }
+
+        .header-row {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .header-title h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .temp-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(251, 146, 60, 0.16);
+            color: #fdba74;
+            border: 1px solid rgba(251, 146, 60, 0.4);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .back-home {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid rgba(34, 211, 238, 0.35);
+        }
+
+        .back-home:hover {
+            background: rgba(34, 211, 238, 0.12);
+        }
+
+        .viewport-switch {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px;
+        }
+
+        .viewport-switch button {
+            background: none;
+            border: none;
+            color: var(--muted);
+            padding: 0.38rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .viewport-switch button.active {
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            color: #052e16;
+        }
+
+        /* Selector Cards */
+        .main-wrap {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .sel-card {
+            text-align: left;
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .sel-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(34, 211, 238, 0.55);
+        }
+
+        .sel-card.active {
+            border-color: var(--cyan);
+            background: linear-gradient(155deg, rgba(34, 211, 238, 0.16), rgba(16, 185, 129, 0.12));
+            box-shadow: 0 8px 25px rgba(34, 211, 238, 0.18);
+        }
+
+        .sel-num {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.2rem;
+        }
+
+        .sel-name {
+            font-size: 0.94rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 0.25rem;
+        }
+
+        .sel-tag {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        /* Active Info Banner */
+        .proposal-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .proposal-info h2 {
+            font-size: 1.15rem;
+            color: #ffffff;
+            margin-bottom: 0.2rem;
+        }
+
+        .proposal-info p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .pros-pill {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        /* Interactive Live Stage */
+        .stage-outer {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 2rem;
+        }
+
+        .stage-frame {
+            width: 100%;
+            height: 620px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
+            position: relative;
+            background: #0b1120;
+            transition: width 0.35s ease, height 0.35s ease;
+        }
+
+        .stage-frame.mobile-mode {
+            width: 390px;
+            max-width: 100%;
+            height: 700px;
+            border-width: 8px;
+            border-color: #1e293b;
+            border-radius: 34px;
+        }
+
+        /* Simulated Split Background inside Stage */
+        .split-preview {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .stage-frame.mobile-mode .split-preview {
+            flex-direction: column;
+        }
+
+        .split-half {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        .split-digital {
+            background: linear-gradient(145deg, #14532d 0%, #166534 50%, #0f766e 100%);
+        }
+
+        .split-constructor {
+            background: linear-gradient(145deg, #475569 0%, #334155 50%, #1e293b 100%);
+        }
+
+        .split-half h3 {
+            font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .split-half p {
+            font-size: 0.92rem;
+            color: rgba(248, 250, 252, 0.85);
+            max-width: 280px;
+            margin-bottom: 1rem;
+        }
+
+        .mock-cta {
+            display: inline-block;
+            padding: 0.55rem 1.2rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            text-decoration: none;
+        }
+
+        .split-digital .mock-cta {
+            background: #ffffff;
+            color: #064e3b;
+        }
+
+        .split-constructor .mock-cta {
+            background: linear-gradient(135deg, #fb923c, #ea580c);
+            color: #ffffff;
+        }
+
+        .stage-frame.mobile-mode .split-half {
+            padding: 1.1rem;
+        }
+
+        .stage-frame.mobile-mode .split-half h3 {
+            font-size: 1.45rem;
+        }
+
+        /* Shared Static DC Seal (for proposals that don't use DC as dropdown trigger) */
+        .center-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 5px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .center-seal-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #1e293b;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.45rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Toast for copy actions */
+        .copy-toast {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: #052e16;
+            font-weight: 800;
+            font-size: 0.84rem;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            z-index: 200;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+            display: none;
+        }
+
+        .copy-toast.show {
+            display: block;
+        }
+
+        /* =========================================================
+           PROPOSAL 1: Floating Glass Dock
+           ========================================================= */
+        .p1-dock {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.55rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.86);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .p1-item {
+            position: relative;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1), background 0.2s ease;
+        }
+
+        .p1-item svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .p1-item:hover {
+            transform: translateY(-6px) scale(1.18);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .p1-item::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .p1-item:hover::after {
+            opacity: 1;
+        }
+
+        .stage-frame.mobile-mode .p1-dock {
+            gap: 0.35rem;
+            padding: 0.45rem 0.65rem;
+            bottom: 14px;
+        }
+
+        .stage-frame.mobile-mode .p1-item {
+            width: 40px;
+            height: 40px;
+        }
+
+        .stage-frame.mobile-mode .p1-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* =========================================================
+           PROPOSAL 2: Action Pill + 2-Column Popover
+           ========================================================= */
+        .p2-wrap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .p2-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #0f172a;
+            border: 3px solid rgba(255, 255, 255, 0.45);
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+            transition: transform 0.2s ease;
+        }
+
+        .p2-trigger:hover {
+            transform: scale(1.05);
+        }
+
+        .p2-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #0f172a;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+        }
+
+        .p2-popover {
+            position: absolute;
+            bottom: calc(100% + 14px);
+            left: 50%;
+            transform: translateX(-50%) scale(0.95);
+            width: 390px;
+            max-width: calc(100% - 20px);
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(34, 211, 238, 0.4);
+            border-radius: 18px;
+            padding: 1rem;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+        }
+
+        .stage-frame.mobile-mode .p2-popover {
+            width: 340px;
+        }
+
+        .p2-popover.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .p2-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .stage-frame.mobile-mode .p2-cols {
+            grid-template-columns: 1fr;
+        }
+
+        .p2-col-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--cyan);
+            margin-bottom: 0.45rem;
+        }
+
+        .p2-list {
+            display: grid;
+            gap: 0.4rem;
+        }
+
+        .p2-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.45rem 0.65rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .p2-link:hover {
+            background: rgba(34, 211, 238, 0.16);
+        }
+
+        .p2-link-left {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 0;
+        }
+
+        .p2-link-left svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .p2-link-left span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .p2-copy {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #cbd5e1;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .p2-copy:hover {
+            background: var(--cyan);
+            color: #052e16;
+        }
+
+        /* =========================================================
+           PROPOSAL 3: Interactive Center Spine
+           ========================================================= */
+        .p3-spine {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 66px;
+            background: rgba(15, 23, 42, 0.92);
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 0;
+        }
+
+        .p3-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #0f172a;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .p3-btn {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .p3-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .p3-btn:hover {
+            transform: scale(1.1);
+            background: rgba(34, 211, 238, 0.22);
+        }
+
+        .p3-btn::after {
+            content: attr(data-label);
+            position: absolute;
+            left: 54px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: opacity 0.2s ease;
+        }
+
+        .p3-btn:hover::after {
+            opacity: 1;
+        }
+
+        .stage-frame.mobile-mode .p3-spine {
+            top: 50%;
+            bottom: auto;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 62px;
+            flex-direction: row;
+            border-left: none;
+            border-right: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            gap: 0.5rem;
+            padding: 0 0.75rem;
+        }
+
+        .stage-frame.mobile-mode .p3-logo {
+            margin-bottom: 0;
+            width: 38px;
+            height: 38px;
+            font-size: 0.85rem;
+        }
+
+        .stage-frame.mobile-mode .p3-btn {
+            width: 36px;
+            height: 36px;
+        }
+
+        .stage-frame.mobile-mode .p3-btn svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .stage-frame.mobile-mode .p3-btn::after {
+            left: 50%;
+            bottom: 46px;
+            transform: translateX(-50%);
+        }
+
+        /* =========================================================
+           PROPOSAL 4: Smart 2-Step Concierge Modal
+           ========================================================= */
+        .p4-trigger {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .p4-orb {
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 6px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease;
+        }
+
+        .p4-trigger:hover .p4-orb {
+            transform: scale(1.08);
+        }
+
+        .p4-orb-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #0f172a;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.45rem;
+            line-height: 1;
+        }
+
+        .p4-pill {
+            background: rgba(15, 23, 42, 0.92);
+            color: var(--cyan);
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .p4-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(8px);
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .p4-modal-backdrop.open {
+            display: flex;
+        }
+
+        .p4-modal {
+            width: 100%;
+            max-width: 390px;
+            background: #0f172a;
+            border: 1px solid rgba(34, 211, 238, 0.4);
+            border-radius: 20px;
+            padding: 1.35rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .p4-modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.85rem;
+        }
+
+        .p4-close {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #ffffff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .p4-choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .p4-choice {
+            padding: 1rem 0.75rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 700;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .p4-choice:hover {
+            border-color: var(--cyan);
+            background: rgba(34, 211, 238, 0.12);
+        }
+
+        .p4-choice span {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+
+        /* =========================================================
+           PROPOSAL 5: Right-Edge Slide Drawer
+           ========================================================= */
+        .p5-drawer-wrap {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 40;
+            display: flex;
+            align-items: center;
+        }
+
+        .p5-tab {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            background: rgba(15, 23, 42, 0.94);
+            color: var(--cyan);
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            border-left: none;
+            padding: 0.9rem 0.55rem;
+            border-radius: 0 12px 12px 0;
+            font-weight: 800;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: -6px 0 22px rgba(0, 0, 0, 0.4);
+        }
+
+        .p5-panel {
+            width: 0;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.96);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            border-left: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px 0 0 16px;
+            transition: width 0.28s ease, padding 0.28s ease;
+        }
+
+        .p5-drawer-wrap.open .p5-panel {
+            width: 235px;
+            padding: 0.9rem;
+        }
+
+        /* =========================================================
+           PROPOSAL 6: Half-Orbit Fan (Upper 180 deg)
+           ========================================================= */
+        .p6-hub {
+            position: absolute;
+            top: 58%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 40;
+        }
+
+        .p6-btn {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 5px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+            position: relative;
+            z-index: 2;
+        }
+
+        .p6-btn-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #0f172a;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .p6-btn-inner small {
+            font-size: 0.52rem;
+            color: var(--cyan);
+            letter-spacing: 0.08em;
+            margin-top: 2px;
+        }
+
+        .p6-fan {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+        }
+
+        .p6-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.97);
+            color: #0f172a;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 0.58rem;
+            font-weight: 800;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.25s ease;
+        }
+
+        .p6-item svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* 6 items along upper semicircle (-165 deg to -15 deg) */
+        .p6-hub.open .p6-item { opacity: 1; pointer-events: all; }
+        .p6-hub.open .p6-item:nth-child(1) { transform: translate(-50%, -50%) translate(-135px, -32px) scale(1); }
+        .p6-hub.open .p6-item:nth-child(2) { transform: translate(-50%, -50%) translate(-98px, -98px) scale(1); }
+        .p6-hub.open .p6-item:nth-child(3) { transform: translate(-50%, -50%) translate(-35px, -135px) scale(1); }
+        .p6-hub.open .p6-item:nth-child(4) { transform: translate(-50%, -50%) translate(35px, -135px) scale(1); }
+        .p6-hub.open .p6-item:nth-child(5) { transform: translate(-50%, -50%) translate(98px, -98px) scale(1); }
+        .p6-hub.open .p6-item:nth-child(6) { transform: translate(-50%, -50%) translate(135px, -32px) scale(1); }
+
+        .stage-frame.mobile-mode .p6-item {
+            width: 52px;
+            height: 52px;
+            font-size: 0.52rem;
+        }
+        .stage-frame.mobile-mode .p6-hub.open .p6-item:nth-child(1) { transform: translate(-50%, -50%) translate(-115px, -25px) scale(1); }
+        .stage-frame.mobile-mode .p6-hub.open .p6-item:nth-child(2) { transform: translate(-50%, -50%) translate(-82px, -82px) scale(1); }
+        .stage-frame.mobile-mode .p6-hub.open .p6-item:nth-child(3) { transform: translate(-50%, -50%) translate(-28px, -112px) scale(1); }
+        .stage-frame.mobile-mode .p6-hub.open .p6-item:nth-child(4) { transform: translate(-50%, -50%) translate(28px, -112px) scale(1); }
+        .stage-frame.mobile-mode .p6-hub.open .p6-item:nth-child(5) { transform: translate(-50%, -50%) translate(82px, -82px) scale(1); }
+        .stage-frame.mobile-mode .p6-hub.open .p6-item:nth-child(6) { transform: translate(-50%, -50%) translate(115px, -25px) scale(1); }
+
+        /* =========================================================
+           PROPOSAL 7: Always-Visible Footer Strip + Floating WhatsApp
+           ========================================================= */
+        .p7-footer-strip {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 30;
+            background: rgba(7, 11, 20, 0.9);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 0.65rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.15rem;
+            flex-wrap: wrap;
+        }
+
+        .p7-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .p7-link:hover {
+            color: var(--cyan);
+        }
+
+        .p7-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .p7-wa-fab {
+            position: absolute;
+            right: 18px;
+            bottom: 58px;
+            z-index: 35;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.05rem;
+            border-radius: 999px;
+            background: #25D366;
+            color: #052e16;
+            font-weight: 800;
+            font-size: 0.88rem;
+            text-decoration: none;
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
+            transition: transform 0.2s ease;
+        }
+
+        .p7-wa-fab:hover {
+            transform: translateY(-3px) scale(1.04);
+        }
+
+        .p7-wa-fab svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .stage-frame.mobile-mode .p7-footer-strip {
+            gap: 0.6rem;
+            padding: 0.55rem 0.75rem;
+        }
+
+        .stage-frame.mobile-mode .p7-link {
+            font-size: 0.72rem;
+        }
+
+        .stage-frame.mobile-mode .p7-wa-fab {
+            bottom: 84px;
+            right: 12px;
+            padding: 0.55rem 0.9rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Official SVG Sprite -->
+    <svg aria-hidden="true" class="icon-sprite">
+        <defs>
+            <radialGradient id="ig-brand-grad" cx="30%" cy="107%" r="150%">
+                <stop offset="0%" stop-color="#fdf497"/>
+                <stop offset="5%" stop-color="#fdf497"/>
+                <stop offset="45%" stop-color="#fd5949"/>
+                <stop offset="60%" stop-color="#d6249f"/>
+                <stop offset="90%" stop-color="#285AEB"/>
+            </radialGradient>
+        </defs>
+        <symbol id="icon-whatsapp" viewBox="-1 -1 26 26">
+            <path fill="#25D366" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round" paint-order="stroke" d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5L2 22l5.156-1.344c1.469.797 3.141 1.219 4.875 1.219 5.516 0 9.969-4.453 9.969-9.969C22 6.453 17.547 2 12.031 2z"/>
+            <path fill="#ffffff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        </symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+            <path fill="#ffffff" d="M16.671 15.396l.532-3.47h-3.328v-2.25c0-.949.465-1.874 1.956-1.874h1.513V4.849s-1.374-.235-2.686-.235c-2.741 0-4.533 1.662-4.533 4.669v2.643H7.078v3.47h3.047v8.457A12 12 0 0 0 12 24a12 12 0 0 0 1.875-.147v-8.457h2.796z"/>
+        </symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24">
+            <rect x="0" y="0" width="24" height="24" rx="6" fill="url(#ig-brand-grad)"/>
+            <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3.6" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+            <circle cx="16.4" cy="7.6" r="1.1" fill="#ffffff"/>
+        </symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+        </symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.51l8 5.33 8-5.33V6H4zm16 12V8.92l-7.45 4.97a1 1 0 0 1-1.1 0L4 8.92V18h16z"/>
+        </symbol>
+    </svg>
+
+    <header class="showcase-header">
+        <div class="header-row">
+            <div class="header-title">
+                <h1>7 Propuestas de Menú para DCEdwin</h1>
+                <span class="temp-badge">Archivo Temporal de Pruebas</span>
+            </div>
+            <div class="header-controls">
+                <div class="viewport-switch" role="group" aria-label="Vista previa">
+                    <button type="button" class="active" id="viewDesktop">Escritorio</button>
+                    <button type="button" id="viewMobile">Móvil (390px)</button>
+                </div>
+                <a href="./" class="back-home">Ver Home Actual</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+        <div class="selector-grid" id="selectorGrid">
+            <button type="button" class="sel-card active" data-prop="1">
+                <span class="sel-num">Propuesta 1</span>
+                <div class="sel-name">Floating Glass Dock</div>
+                <div class="sel-tag">Barra inferior tipo macOS</div>
+            </button>
+            <button type="button" class="sel-card" data-prop="2">
+                <span class="sel-num">Propuesta 2</span>
+                <div class="sel-name">Píldora + Popover</div>
+                <div class="sel-tag">Tarjeta en 2 columnas + Copiar</div>
+            </button>
+            <button type="button" class="sel-card" data-prop="3">
+                <span class="sel-num">Propuesta 3</span>
+                <div class="sel-name">Espina Central</div>
+                <div class="sel-tag">Columna divisoria vertical</div>
+            </button>
+            <button type="button" class="sel-card" data-prop="4">
+                <span class="sel-num">Propuesta 4</span>
+                <div class="sel-name">Concierge 2 Pasos</div>
+                <div class="sel-tag">Selector guiado por división</div>
+            </button>
+            <button type="button" class="sel-card" data-prop="5">
+                <span class="sel-num">Propuesta 5</span>
+                <div class="sel-name">Pestaña Lateral</div>
+                <div class="sel-tag">Cajón deslizable derecho</div>
+            </button>
+            <button type="button" class="sel-card" data-prop="6">
+                <span class="sel-num">Propuesta 6</span>
+                <div class="sel-name">Arco Superior 180°</div>
+                <div class="sel-tag">Abanico orbital superior</div>
+            </button>
+            <button type="button" class="sel-card" data-prop="7">
+                <span class="sel-num">Propuesta 7</span>
+                <div class="sel-name">Franja + WhatsApp FAB</div>
+                <div class="sel-tag">Todo visible + botón flotante</div>
+            </button>
+        </div>
+
+        <div class="proposal-info" id="proposalInfo">
+            <div>
+                <h2 id="infoTitle">Propuesta 1: Floating Glass Dock</h2>
+                <p id="infoDesc">Barra translúcida fija abajo en el centro con todos los canales oficiales a 1 clic. El sello DC queda limpio en el centro.</p>
+            </div>
+            <span class="pros-pill" id="infoPro">0 clics ocultos · Familiar y rápido</span>
+        </div>
+
+        <div class="stage-outer">
+            <div class="stage-frame" id="stageFrame">
+                <div class="copy-toast" id="copyToast">Correo copiado al portapapeles</div>
+
+                <div class="split-preview">
+                    <div class="split-half split-digital">
+                        <h3>DIGITAL</h3>
+                        <p>Agentes IA, Web, Dashboards y Modelado 3D</p>
+                        <a href="./digital/" class="mock-cta">Explorar Digital →</a>
+                    </div>
+                    <div class="split-half split-constructor">
+                        <h3>CONSTRUCTOR</h3>
+                        <p>Ingeniería Civil, Escaneo 3D y Obras Campestres</p>
+                        <a href="https://constructor.dcedwin.com/" class="mock-cta">Explorar Constructor →</a>
+                    </div>
+                </div>
+
+                <!-- Interactive Menu Mount Point -->
+                <div id="menuMount"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const proposals = {
+            1: {
+                title: 'Propuesta 1: Floating Glass Dock',
+                desc: 'Barra translúcida fija abajo en el centro con los 6 canales a 1 clic y ampliación suave al pasar el cursor. El logo DC queda limpio como emblema de unión.',
+                pro: '0 clics ocultos · Familiar y muy visual',
+                render: () => `
+                    <div class="center-seal"><div class="center-seal-inner">DC</div></div>
+                    <nav class="p1-dock" aria-label="Dock de contacto">
+                        <a href="https://wa.me/573144290830" target="_blank" rel="noopener noreferrer" class="p1-item" data-label="WhatsApp"><svg><use href="#icon-whatsapp"/></svg></a>
+                        <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="p1-item" data-label="Instagram"><svg><use href="#icon-instagram"/></svg></a>
+                        <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="p1-item" data-label="Facebook"><svg><use href="#icon-facebook"/></svg></a>
+                        <a href="tel:+573144290830" class="p1-item" data-label="Llamar +57 314 429 0830"><svg><use href="#icon-phone"/></svg></a>
+                        <a href="mailto:digital@dcedwin.com" class="p1-item" data-label="digital@dcedwin.com"><svg><use href="#icon-mail"/></svg></a>
+                        <a href="mailto:constructor@dcedwin.com" class="p1-item" data-label="constructor@dcedwin.com"><svg><use href="#icon-mail"/></svg></a>
+                    </nav>
+                `
+            },
+            2: {
+                title: 'Propuesta 2: Píldora Central + Popover en 2 Columnas',
+                desc: 'Al pulsar "DC · Contacto rápido" se abre una tarjeta limpia con redes oficiales, correos completos legibles y botón de copiar en 1 clic.',
+                pro: 'Correos legibles sin recortarse · Cero desorden',
+                render: () => `
+                    <div class="p2-wrap">
+                        <div class="p2-popover open" id="p2Popover">
+                            <div class="p2-cols">
+                                <div>
+                                    <div class="p2-col-title">Redes y Chat</div>
+                                    <div class="p2-list">
+                                        <a href="https://wa.me/573144290830" target="_blank" rel="noopener noreferrer" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-whatsapp"/></svg><span>WhatsApp</span></span></a>
+                                        <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-instagram"/></svg><span>@dcedwinco</span></span></a>
+                                        <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-facebook"/></svg><span>Facebook</span></span></a>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="p2-col-title">Contacto Directo</div>
+                                    <div class="p2-list">
+                                        <a href="tel:+573144290830" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-phone"/></svg><span>314 429 0830</span></span></a>
+                                        <div class="p2-link"><a href="mailto:digital@dcedwin.com" class="p2-link-left" style="color:inherit;text-decoration:none;"><svg><use href="#icon-mail"/></svg><span>digital@dcedwin.com</span></a><button type="button" class="p2-copy" data-copy="digital@dcedwin.com">Copiar</button></div>
+                                        <div class="p2-link"><a href="mailto:constructor@dcedwin.com" class="p2-link-left" style="color:inherit;text-decoration:none;"><svg><use href="#icon-mail"/></svg><span>constructor@dcedwin.com</span></a><button type="button" class="p2-copy" data-copy="constructor@dcedwin.com">Copiar</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="p2-trigger" id="p2Btn">
+                            <span class="p2-badge">DC</span>
+                            <span>Contacto rápido ▲</span>
+                        </button>
+                    </div>
+                `,
+                init: () => {
+                    const btn = document.getElementById('p2Btn');
+                    const pop = document.getElementById('p2Popover');
+                    btn.addEventListener('click', () => pop.classList.toggle('open'));
+                    document.querySelectorAll('.p2-copy').forEach(b => {
+                        b.addEventListener('click', () => copyEmail(b.dataset.copy));
+                    });
+                }
+            },
+            3: {
+                title: 'Propuesta 3: Espina Central Interactiva ("Center Spine")',
+                desc: 'Aprovecha la división vertical entre Digital y Constructor como columna delgada para los accesos rápidos; en móvil rota automáticamente a franja horizontal.',
+                pro: 'Simetría arquitectónica perfecta con el split-screen',
+                render: () => `
+                    <aside class="p3-spine" aria-label="Espina de contacto">
+                        <div class="p3-logo">DC</div>
+                        <a href="https://wa.me/573144290830" target="_blank" rel="noopener noreferrer" class="p3-btn" data-label="WhatsApp"><svg><use href="#icon-whatsapp"/></svg></a>
+                        <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="p3-btn" data-label="Instagram"><svg><use href="#icon-instagram"/></svg></a>
+                        <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="p3-btn" data-label="Facebook"><svg><use href="#icon-facebook"/></svg></a>
+                        <a href="tel:+573144290830" class="p3-btn" data-label="Llamar"><svg><use href="#icon-phone"/></svg></a>
+                        <a href="mailto:digital@dcedwin.com" class="p3-btn" data-label="digital@dcedwin.com"><svg><use href="#icon-mail"/></svg></a>
+                        <a href="mailto:constructor@dcedwin.com" class="p3-btn" data-label="constructor@dcedwin.com"><svg><use href="#icon-mail"/></svg></a>
+                    </aside>
+                `
+            },
+            4: {
+                title: 'Propuesta 4: Concierge Inteligente en 2 Pasos',
+                desc: 'Pulsa el logo central para abrir un selector guiado: el usuario elige si busca Digital o Constructor y recibe sus canales directos contextualizados.',
+                pro: 'Filtra y dirige leads con mensaje WhatsApp listo',
+                render: () => `
+                    <button type="button" class="p4-trigger" id="p4Open">
+                        <div class="p4-orb"><div class="p4-orb-inner">DC</div></div>
+                        <span class="p4-pill">¿En qué te ayudamos?</span>
+                    </button>
+                    <div class="p4-modal-backdrop open" id="p4Modal">
+                        <div class="p4-modal" id="p4Body"></div>
+                    </div>
+                `,
+                init: () => {
+                    const modal = document.getElementById('p4Modal');
+                    const body = document.getElementById('p4Body');
+                    const openBtn = document.getElementById('p4Open');
+
+                    function showStep1() {
+                        body.innerHTML = `
+                            <div class="p4-modal-head">
+                                <strong>Paso 1: ¿Qué división necesitas?</strong>
+                                <button type="button" class="p4-close" id="p4Close">&times;</button>
+                            </div>
+                            <div class="p4-choice-grid">
+                                <button type="button" class="p4-choice" data-div="digital">DIGITAL &amp; IA<span>Web, Agentes IA, 3D</span></button>
+                                <button type="button" class="p4-choice" data-div="constructor">CONSTRUCTOR<span>Ingeniería, Obras, 3D</span></button>
+                            </div>
+                        `;
+                        document.getElementById('p4Close').onclick = () => modal.classList.remove('open');
+                        body.querySelectorAll('.p4-choice').forEach(btn => {
+                            btn.onclick = () => showStep2(btn.dataset.div);
+                        });
+                    }
+
+                    function showStep2(div) {
+                        const isDig = div === 'digital';
+                        const email = isDig ? 'digital@dcedwin.com' : 'constructor@dcedwin.com';
+                        const label = isDig ? 'DCEdwin Digital' : 'DCEdwin Constructor';
+                        const waText = encodeURIComponent(isDig ? 'Hola DCEdwin Digital, deseo cotizar una solución tecnológica' : 'Hola DCEdwin Constructor, deseo cotizar un proyecto de obra/ingeniería');
+                        body.innerHTML = `
+                            <div class="p4-modal-head">
+                                <strong>Contacto directo — ${label}</strong>
+                                <button type="button" class="p4-close" id="p4Close">&times;</button>
+                            </div>
+                            <div class="p2-list" style="margin-bottom:0.85rem;">
+                                <a href="https://wa.me/573144290830?text=${waText}" target="_blank" rel="noopener noreferrer" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-whatsapp"/></svg><span>WhatsApp ${label}</span></span></a>
+                                <a href="mailto:${email}" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-mail"/></svg><span>${email}</span></span></a>
+                                <a href="tel:+573144290830" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-phone"/></svg><span>+57 314 429 0830</span></span></a>
+                                <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-instagram"/></svg><span>Instagram @dcedwinco</span></span></a>
+                                <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-facebook"/></svg><span>Facebook</span></span></a>
+                            </div>
+                            <button type="button" class="p2-copy" id="p4Back" style="padding:6px 12px;font-size:0.78rem;">← Cambiar división</button>
+                        `;
+                        document.getElementById('p4Close').onclick = () => modal.classList.remove('open');
+                        document.getElementById('p4Back').onclick = showStep1;
+                    }
+
+                    openBtn.onclick = () => { modal.classList.add('open'); showStep1(); };
+                    showStep1();
+                }
+            },
+            5: {
+                title: 'Propuesta 5: Pestaña Magnética Lateral ("Right-Edge Drawer")',
+                desc: 'Deja el centro totalmente limpio con el sello DC y agrupa los canales en un cajón vertical desplegable en el borde derecho.',
+                pro: 'Centro 100% despejado · Lectura limpia',
+                render: () => `
+                    <div class="center-seal"><div class="center-seal-inner">DC</div></div>
+                    <div class="p5-drawer-wrap open" id="p5Wrap">
+                        <button type="button" class="p5-tab" id="p5Tab">Contacto ◀</button>
+                        <div class="p5-panel">
+                            <div class="p2-col-title">Canales DCEdwin</div>
+                            <div class="p2-list">
+                                <a href="https://wa.me/573144290830" target="_blank" rel="noopener noreferrer" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-whatsapp"/></svg><span>WhatsApp</span></span></a>
+                                <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-instagram"/></svg><span>Instagram</span></span></a>
+                                <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-facebook"/></svg><span>Facebook</span></span></a>
+                                <a href="tel:+573144290830" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-phone"/></svg><span>314 429 0830</span></span></a>
+                                <a href="mailto:digital@dcedwin.com" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-mail"/></svg><span>digital@dcedwin.com</span></span></a>
+                                <a href="mailto:constructor@dcedwin.com" class="p2-link"><span class="p2-link-left"><svg><use href="#icon-mail"/></svg><span>constructor@dcedwin.com</span></span></a>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                init: () => {
+                    const wrap = document.getElementById('p5Wrap');
+                    document.getElementById('p5Tab').addEventListener('click', () => wrap.classList.toggle('open'));
+                }
+            },
+            6: {
+                title: 'Propuesta 6: Arco Superior Expandible ("Half-Orbit Fan")',
+                desc: 'Evolución directa del menú radial actual: abre los 6 botones en un abanico semicircular superior para evitar choques con textos laterales o inferiores.',
+                pro: 'Conserva la estética radial sin solapamientos',
+                render: () => `
+                    <div class="p6-hub open" id="p6Hub">
+                        <button type="button" class="p6-btn" id="p6Btn"><div class="p6-btn-inner"><span>DC</span><small>Contacto</small></div></button>
+                        <div class="p6-fan">
+                            <a href="mailto:digital@dcedwin.com" class="p6-item"><svg><use href="#icon-mail"/></svg><span>Digital</span></a>
+                            <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="p6-item"><svg><use href="#icon-instagram"/></svg><span>IG</span></a>
+                            <a href="https://wa.me/573144290830" target="_blank" rel="noopener noreferrer" class="p6-item"><svg><use href="#icon-whatsapp"/></svg><span>WhatsApp</span></a>
+                            <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="p6-item"><svg><use href="#icon-facebook"/></svg><span>FB</span></a>
+                            <a href="tel:+573144290830" class="p6-item"><svg><use href="#icon-phone"/></svg><span>Llamar</span></a>
+                            <a href="mailto:constructor@dcedwin.com" class="p6-item"><svg><use href="#icon-mail"/></svg><span>Obra</span></a>
+                        </div>
+                    </div>
+                `,
+                init: () => {
+                    const hub = document.getElementById('p6Hub');
+                    document.getElementById('p6Btn').addEventListener('click', () => hub.classList.toggle('open'));
+                }
+            },
+            7: {
+                title: 'Propuesta 7: Franja Inferior Visible + WhatsApp Flotante',
+                desc: 'Elimina los menús ocultos: muestra todas las redes y correos en una barra fija inferior y destaca WhatsApp como botón flotante de conversión.',
+                pro: 'Máxima conversión · Estándar comercial directo',
+                render: () => `
+                    <div class="center-seal"><div class="center-seal-inner">DC</div></div>
+                    <a href="https://wa.me/573144290830" target="_blank" rel="noopener noreferrer" class="p7-wa-fab">
+                        <svg><use href="#icon-whatsapp"/></svg>
+                        <span>Escríbenos</span>
+                    </a>
+                    <footer class="p7-footer-strip">
+                        <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="p7-link"><svg><use href="#icon-instagram"/></svg><span>Instagram</span></a>
+                        <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="p7-link"><svg><use href="#icon-facebook"/></svg><span>Facebook</span></a>
+                        <a href="tel:+573144290830" class="p7-link"><svg><use href="#icon-phone"/></svg><span>+57 314 429 0830</span></a>
+                        <a href="mailto:digital@dcedwin.com" class="p7-link"><svg><use href="#icon-mail"/></svg><span>digital@dcedwin.com</span></a>
+                        <a href="mailto:constructor@dcedwin.com" class="p7-link"><svg><use href="#icon-mail"/></svg><span>constructor@dcedwin.com</span></a>
+                    </footer>
+                `
+            }
+        };
+
+        const menuMount = document.getElementById('menuMount');
+        const infoTitle = document.getElementById('infoTitle');
+        const infoDesc = document.getElementById('infoDesc');
+        const infoPro = document.getElementById('infoPro');
+        const stageFrame = document.getElementById('stageFrame');
+        const copyToast = document.getElementById('copyToast');
+
+        function copyEmail(email) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).catch(() => {});
+            }
+            copyToast.textContent = `Copiado: ${email}`;
+            copyToast.classList.add('show');
+            setTimeout(() => copyToast.classList.remove('show'), 2200);
+        }
+
+        function selectProposal(num) {
+            const prop = proposals[num];
+            if (!prop) return;
+
+            document.querySelectorAll('.sel-card').forEach(c => {
+                c.classList.toggle('active', c.dataset.prop === String(num));
+            });
+
+            infoTitle.textContent = prop.title;
+            infoDesc.textContent = prop.desc;
+            infoPro.textContent = prop.pro;
+            menuMount.innerHTML = prop.render();
+            if (typeof prop.init === 'function') prop.init();
+        }
+
+        document.querySelectorAll('.sel-card').forEach(card => {
+            card.addEventListener('click', () => selectProposal(card.dataset.prop));
+        });
+
+        const viewDesktop = document.getElementById('viewDesktop');
+        const viewMobile = document.getElementById('viewMobile');
+        viewDesktop.addEventListener('click', () => {
+            stageFrame.classList.remove('mobile-mode');
+            viewDesktop.classList.add('active');
+            viewMobile.classList.remove('active');
+        });
+        viewMobile.addEventListener('click', () => {
+            stageFrame.classList.add('mobile-mode');
+            viewMobile.classList.add('active');
+            viewDesktop.classList.remove('active');
+        });
+
+        selectProposal(1);
+    </script>
+</body>
+</html>

@@ -1,395 +1,987 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Planes Digitales</title>
-
-<style>
-:root{
-    --primary:#0f172a;
-    --secondary:#0ea5e9;
-    --accent:#06b6d4;
-    --success:#10b981;
-    --light:#f8fafc;
-}
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
-}
-
-body{
-    background:#f8fafc;
-    padding:60px 20px;
-}
-
-.container{
-    max-width:1200px;
-    margin:auto;
-}
-
-.titulo{
-    text-align:center;
-    margin-bottom:30px;
-}
-
-.titulo h1{
-    font-size:2.5rem;
-    color:#0f172a;
-    margin-bottom:10px;
-}
-
-.titulo p{
-    color:#64748b;
-    font-size:1.1rem;
-}
-
-.billing-toggle{
-    display:flex;
-    justify-content:center;
-    gap:10px;
-    margin-bottom:50px;
-}
-
-.billing-toggle button{
-    border:none;
-    padding:12px 24px;
-    border-radius:50px;
-    cursor:pointer;
-    font-weight:600;
-    background:#e2e8f0;
-    transition:.3s;
-}
-
-.billing-toggle button.active{
-    background:var(--secondary);
-    color:white;
-}
-
-.planes{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:30px;
-}
-
-.plan{
-    background:white;
-    border-radius:20px;
-    overflow:hidden;
-    box-shadow:0 10px 35px rgba(0,0,0,.08);
-    transition:.35s;
-    position:relative;
-}
-
-.planes:hover .plan{
-    opacity:.7;
-    transform:scale(.97);
-}
-
-.planes .plan:hover{
-    opacity:1;
-    transform:scale(1.05);
-    box-shadow:0 25px 60px rgba(0,0,0,.18);
-    z-index:10;
-}
-
-.header{
-    color:white;
-    text-align:center;
-    padding:35px 25px;
-}
-
-.pro{
-    background:linear-gradient(135deg,#0f172a,#1e3a8a);
-}
-
-.emp{
-    background:linear-gradient(135deg,#0ea5e9,#06b6d4);
-}
-
-.corp{
-    background:linear-gradient(135deg,#1e293b,#0f172a);
-}
-
-.nombre{
-    font-size:1.8rem;
-    font-weight:700;
-}
-
-.precio{
-    margin-top:15px;
-    font-size:38px;
-    font-weight:700;
-    line-height:1.1;
-}
-
-.precio span{
-    font-size:16px;
-    font-weight:500;
-}
-
-.badge{
-    position:absolute;
-    top:15px;
-    right:15px;
-    background:#10b981;
-    color:white;
-    padding:8px 14px;
-    border-radius:20px;
-    font-size:12px;
-    font-weight:700;
-}
-
-.contenido{
-    padding:30px;
-}
-
-.contenido ul{
-    list-style:none;
-}
-
-.contenido li{
-    padding:12px 0;
-    border-bottom:1px solid #edf2f7;
-    color:#334155;
-}
-
-.contenido li:last-child{
-    border:none;
-}
-
-.boton{
-    display:block;
-    text-align:center;
-    text-decoration:none;
-    color:white;
-    padding:14px;
-    border-radius:12px;
-    margin-top:25px;
-    opacity:0;
-    transform:translateY(15px);
-    transition:.3s;
-    font-weight:600;
-}
-
-.plan:hover .boton{
-    opacity:1;
-    transform:translateY(0);
-}
-
-.btn-pro{
-    background:#1e40af;
-}
-
-.btn-emp{
-    background:#0891b2;
-}
-
-.btn-corp{
-    background:#0f172a;
-}
-
-.boton:hover{
-    filter:brightness(1.08);
-}
-
-@media(max-width:768px){
-
-    .titulo h1{
-        font-size:2rem;
-    }
-
-    .precio{
-        font-size:32px;
-    }
-
-    .planes:hover .plan{
-        opacity:1;
-        transform:none;
-    }
-
-    .planes .plan:hover{
-        transform:none;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <div class="titulo">
-        <h1>Planes para tu Presencia Digital</h1>
-        <p>Impulsa tu negocio con una solución adaptada a tus necesidades.</p>
-    </div>
-
-    <div class="billing-toggle">
-        <button class="active" onclick="changeBilling('monthly', this)">
-            Mensual
-        </button>
-
-        <button onclick="changeBilling('yearly', this)">
-            Anual
-        </button>
-    </div>
-
-    <div class="planes">
-
-        <!-- PLAN PROFESIONAL -->
-        <div class="plan">
-
-            <div class="header pro">
-                <div class="nombre">PLAN PROFESIONAL</div>
-
-                <div class="precio"
-                     data-monthly="55"
-                     data-yearly="500">
-                    $55<span> USD</span>
-                </div>
-            </div>
-
-            <div class="contenido">
-
-                <ul>
-                    <li>✅ Landing Page Informativa</li>
-                    <li>✅ 1 Correo Profesional</li>
-                    <li>✅ Dominio + Hosting</li>
-                    <li>✅ Gestión y Configuración</li>
-                    <li>✅ 1 Soporte Mensual</li>
-                </ul>
-
-                <a
-                href="https://wa.me/573144290830?text=Hola,%20quisiera%20contratar%20el%20Plan%20Profesional"
-                target="_blank"
-                class="boton btn-pro">
-                    Contratar Plan
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- PLAN EMPRESARIAL -->
-        <div class="plan">
-
-            <div class="badge">
-                Más Popular
-            </div>
-
-            <div class="header emp">
-
-                <div class="nombre">
-                    PLAN EMPRESARIAL
-                </div>
-
-                <div class="precio"
-                     data-monthly="80"
-                     data-yearly="750">
-                    $80<span> USD</span>
-                </div>
-
-            </div>
-
-            <div class="contenido">
-
-                <ul>
-                    <li>✅ Sitio Web Profesional</li>
-                    <li>✅ 5 Correos Profesionales</li>
-                    <li>✅ Dominio + Hosting</li>
-                    <li>✅ Catálogo Digital</li>
-                    <li>✅ Chatbot WhatsApp</li>
-                    <li>✅ 3 Soportes Mensuales</li>
-                </ul>
-
-                <a
-                href="https://wa.me/573144290830?text=Hola,%20quisiera%20contratar%20el%20Plan%20Empresarial"
-                target="_blank"
-                class="boton btn-emp">
-                    Contratar Plan
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- PLAN CORPORACIÓN -->
-        <div class="plan">
-
-            <div class="header corp">
-
-                <div class="nombre">
-                    PLAN CORPORACIÓN
-                </div>
-
-                <div class="precio">
-                    Personalizado
-                </div>
-
-            </div>
-
-            <div class="contenido">
-
-                <ul>
-                    <li>✅ Sitio Web a Medida</li>
-                    <li>✅ Correos Profesionales Ilimitados</li>
-                    <li>✅ Dominio + Hosting</li>
-                    <li>✅ Agente IA Conversacional</li>
-                    <li>✅ Soporte Premium</li>
-                </ul>
-
-                <a
-                href="https://wa.me/573144290830?text=Hola,%20quisiera%20contratar%20el%20Plan%20Corporación"
-                target="_blank"
-                class="boton btn-corp">
-                    Contáctanos
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<script>
-
-function changeBilling(type, button){
-
-    document
-    .querySelectorAll('.billing-toggle button')
-    .forEach(btn => btn.classList.remove('active'));
-
-    button.classList.add('active');
-
-    document
-    .querySelectorAll('.precio[data-monthly]')
-    .forEach(price => {
-
-        let value;
-
-        if(type === 'monthly'){
-            value = price.dataset.monthly;
-        }else{
-            value = price.dataset.yearly;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planes Digitales | DCEdwin Digital</title>
+    <meta name="description" content="Planes mensuales y anuales de presencia web, dominio, hosting SSL, correos profesionales, chatbot de WhatsApp y Agentes IA con DCEdwin Digital.">
+    <meta name="theme-color" content="#070b14">
+    <link rel="canonical" href="https://www.dcedwin.com/digital/Price.html">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="DCEdwin Digital">
+    <meta property="og:title" content="Planes para tu Presencia Digital | DCEdwin">
+    <meta property="og:description" content="Sitios web, dominio y hosting, chatbot WhatsApp y Agentes IA desde $55 USD/mes o con hasta 24% de ahorro anual.">
+    <meta property="og:url" content="https://www.dcedwin.com/digital/Price.html">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        price.innerHTML =
-        '$' + value +
-        '<span> USD</span>';
+        :root {
+            --bg-primary: #070b14;
+            --bg-card: rgba(15, 23, 42, 0.84);
+            --border-card: rgba(148, 163, 184, 0.2);
+            --cyan: #22d3ee;
+            --emerald: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
 
-    });
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.14), transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.14), transparent 40%),
+                var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
 
-}
+        .icon-sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
 
-</script>
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(7, 11, 20, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
 
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 1.5rem;
+            max-width: 1240px;
+            margin: 0 auto;
+            gap: 1rem;
+        }
 
-    
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
 
+        .home-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(90deg, #ffffff, var(--cyan), var(--emerald));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active-link {
+            color: var(--cyan);
+        }
+
+        .nav-menu a.nav-cross {
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 146, 60, 0.45);
+            color: #fdba74;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .menu-toggle svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .mobile-drawer {
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem 1.25rem;
+            background: rgba(7, 11, 20, 0.98);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        .mobile-drawer a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.65rem 0.9rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem 4rem;
+        }
+
+        .titulo {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 2rem;
+        }
+
+        .titulo-kicker {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            margin-bottom: 0.9rem;
+        }
+
+        .titulo h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(90deg, #ffffff, var(--cyan), var(--emerald));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .titulo p {
+            color: var(--text-muted);
+            font-size: 1.08rem;
+        }
+
+        /* Billing Toggle */
+        .billing-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .billing-toggle button {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            background: rgba(15, 23, 42, 0.8);
+            color: #cbd5e1;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .billing-toggle button:hover,
+        .billing-toggle button:focus-visible {
+            border-color: var(--cyan);
+            outline: none;
+        }
+
+        .billing-toggle button.active {
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            color: #052e16;
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(34, 211, 238, 0.3);
+        }
+
+        .save-pill {
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .billing-toggle button.active .save-pill {
+            background: #052e16;
+            color: #a7f3d0;
+            border-color: transparent;
+        }
+
+        /* Plans Grid */
+        .planes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.75rem;
+            align-items: stretch;
+        }
+
+        .plan {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .plan.featured {
+            border-color: rgba(34, 211, 238, 0.55);
+            box-shadow: 0 18px 50px rgba(34, 211, 238, 0.14);
+        }
+
+        .plan:hover {
+            transform: translateY(-6px);
+            border-color: rgba(34, 211, 238, 0.55);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+        }
+
+        .plan-header {
+            padding: 2.1rem 1.75rem 1.75rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pro {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.9));
+        }
+
+        .emp {
+            background: linear-gradient(145deg, rgba(14, 165, 233, 0.32), rgba(16, 185, 129, 0.22));
+        }
+
+        .corp {
+            background: linear-gradient(145deg, rgba(168, 85, 247, 0.25), rgba(15, 23, 42, 0.9));
+        }
+
+        .badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            color: #052e16;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nombre {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        .plan-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+        }
+
+        .precio {
+            margin-top: 1.15rem;
+            font-size: 2.65rem;
+            font-weight: 900;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .precio .currency {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--cyan);
+        }
+
+        .precio .period {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .precio-sub {
+            margin-top: 0.45rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #6ee7b7;
+            min-height: 1.3em;
+        }
+
+        .contenido {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .contenido ul {
+            list-style: none;
+            flex: 1;
+            margin-bottom: 1.75rem;
+        }
+
+        .contenido li {
+            padding: 0.65rem 0 0.65rem 1.55rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            font-size: 0.94rem;
+            position: relative;
+        }
+
+        .contenido li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--emerald);
+            font-weight: 800;
+        }
+
+        .contenido li:last-child {
+            border-bottom: none;
+        }
+
+        /* CTA SIEMPRE VISIBLE EN MÓVIL, DESKTOP Y TECLADO */
+        .boton {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            padding: 0.9rem 1.25rem;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.96rem;
+            opacity: 1;
+            transform: none;
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .boton svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .btn-pro {
+            background: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-emp {
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            color: #052e16;
+            box-shadow: 0 10px 26px rgba(34, 211, 238, 0.28);
+        }
+
+        .btn-corp {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+        }
+
+        .boton:hover,
+        .boton:focus-visible {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        .currency-note {
+            text-align: center;
+            margin-top: 1.75rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 4.5rem;
+            max-width: 860px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            margin-bottom: 1.75rem;
+            color: #ffffff;
+        }
+
+        .faq-list {
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 1.1rem 1.35rem;
+        }
+
+        .faq-item summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: #f8fafc;
+            font-size: 1rem;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            font-size: 1.3rem;
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .faq-item[open] summary::after {
+            content: '−';
+        }
+
+        .faq-item p {
+            margin-top: 0.8rem;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(5, 8, 15, 0.96);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 1.5rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .social-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 0.95rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        .social-pill svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .social-pill:hover {
+            border-color: var(--cyan);
+            background: rgba(34, 211, 238, 0.12);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal button {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(2, 6, 23, 0.82);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 520px;
+            background: #0f172a;
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            border-radius: 20px;
+            padding: 1.75rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 960px) {
+            .planes {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Official SVG Sprite -->
+    <svg aria-hidden="true" class="icon-sprite">
+        <defs>
+            <radialGradient id="ig-brand-grad" cx="30%" cy="107%" r="150%">
+                <stop offset="0%" stop-color="#fdf497"/>
+                <stop offset="5%" stop-color="#fdf497"/>
+                <stop offset="45%" stop-color="#fd5949"/>
+                <stop offset="60%" stop-color="#d6249f"/>
+                <stop offset="90%" stop-color="#285AEB"/>
+            </radialGradient>
+        </defs>
+        <symbol id="icon-whatsapp" viewBox="-1 -1 26 26">
+            <path fill="#25D366" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round" paint-order="stroke" d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5L2 22l5.156-1.344c1.469.797 3.141 1.219 4.875 1.219 5.516 0 9.969-4.453 9.969-9.969C22 6.453 17.547 2 12.031 2z"/>
+            <path fill="#ffffff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        </symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+            <path fill="#ffffff" d="M16.671 15.396l.532-3.47h-3.328v-2.25c0-.949.465-1.874 1.956-1.874h1.513V4.849s-1.374-.235-2.686-.235c-2.741 0-4.533 1.662-4.533 4.669v2.643H7.078v3.47h3.047v8.457A12 12 0 0 0 12 24a12 12 0 0 0 1.875-.147v-8.457h2.796z"/>
+        </symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24">
+            <rect x="0" y="0" width="24" height="24" rx="6" fill="url(#ig-brand-grad)"/>
+            <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3.6" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+            <circle cx="16.4" cy="7.6" r="1.1" fill="#ffffff"/>
+        </symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+        </symbol>
+    </svg>
+
+    <header>
+        <nav aria-label="Navegación principal">
+            <div class="brand-group">
+                <a href="https://www.dcedwin.com/" class="home-badge" title="Inicio DCEdwin" aria-label="Inicio DCEdwin">DC</a>
+                <a href="./" class="logo">DCEdwin DIGITAL</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="./">Soluciones</a></li>
+                <li><a href="./#portfolio">Casos de Éxito</a></li>
+                <li><a href="./Price.html" class="active-link">Planes</a></li>
+                <li><a href="./#contacto">Contacto</a></li>
+                <li><a href="https://constructor.dcedwin.com/" class="nav-cross">Constructor</a></li>
+            </ul>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú">
+                <svg aria-hidden="true"><use href="#icon-menu"/></svg>
+            </button>
+        </nav>
+        <div class="mobile-drawer" id="mobileNav">
+            <a href="./">Soluciones Digitales</a>
+            <a href="./#portfolio">Casos de Éxito</a>
+            <a href="./Price.html">Planes y Precios</a>
+            <a href="./#contacto">Contacto</a>
+            <a href="https://constructor.dcedwin.com/">División Constructor</a>
+            <a href="https://www.dcedwin.com/">Inicio DCEdwin</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="titulo">
+            <span class="titulo-kicker">Inversión Transparente</span>
+            <h1>Planes para tu Presencia Digital</h1>
+            <p>Soluciones llave en mano con dominio, hosting SSL, correos corporativos y automatización por WhatsApp.</p>
+        </div>
+
+        <div class="billing-toggle" role="group" aria-label="Periodo de facturación">
+            <button type="button" class="active" id="btnMonthly" aria-pressed="true" onclick="changeBilling('monthly')">
+                Mensual
+            </button>
+            <button type="button" id="btnYearly" aria-pressed="false" onclick="changeBilling('yearly')">
+                Anual <span class="save-pill">Ahorra hasta 24%</span>
+            </button>
+        </div>
+
+        <div class="planes">
+            <!-- PLAN PROFESIONAL -->
+            <article class="plan">
+                <div class="plan-header pro">
+                    <div class="nombre">PLAN PROFESIONAL</div>
+                    <p class="plan-desc">Ideal para profesionales independientes y lanzamientos</p>
+                    <div class="precio" data-monthly="55" data-yearly="500" data-plan="Plan Profesional">
+                        $55 <span class="currency">USD</span> <span class="period">/mes</span>
+                    </div>
+                    <div class="precio-sub" data-sub-monthly="Sin permanencia · Entrega en 5-7 días" data-sub-yearly="Equivale a $41.67/mes · Ahorras $160 USD (24%)">
+                        Sin permanencia · Entrega en 5-7 días
+                    </div>
+                </div>
+                <div class="contenido">
+                    <ul>
+                        <li>Landing Page informativa de alta conversión</li>
+                        <li>1 Correo Profesional (@tudominio.com)</li>
+                        <li>Dominio + Hosting gestionado y certificado SSL</li>
+                        <li>Botón directo de WhatsApp y SEO básico</li>
+                        <li>1 Sesión de soporte y actualización mensual</li>
+                    </ul>
+                    <a
+                        href="https://wa.me/573144290830?text=Hola%20DCEdwin,%20quisiera%20contratar%20el%20Plan%20Profesional%20(Mensual%20-%20$55%20USD/mes)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="boton btn-pro plan-cta"
+                        data-plan-name="Plan Profesional"
+                        data-monthly-price="$55 USD/mes"
+                        data-yearly-price="$500 USD/año">
+                        <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                        Contratar Plan
+                    </a>
+                </div>
+            </article>
+
+            <!-- PLAN EMPRESARIAL -->
+            <article class="plan featured">
+                <div class="badge">Más Popular</div>
+                <div class="plan-header emp">
+                    <div class="nombre">PLAN EMPRESARIAL</div>
+                    <p class="plan-desc">Para negocios en crecimiento que venden por catálogo y WhatsApp</p>
+                    <div class="precio" data-monthly="80" data-yearly="750" data-plan="Plan Empresarial">
+                        $80 <span class="currency">USD</span> <span class="period">/mes</span>
+                    </div>
+                    <div class="precio-sub" data-sub-monthly="Incluye Chatbot WhatsApp y Catálogo" data-sub-yearly="Equivale a $62.50/mes · Ahorras $210 USD (22%)">
+                        Incluye Chatbot WhatsApp y Catálogo
+                    </div>
+                </div>
+                <div class="contenido">
+                    <ul>
+                        <li>Sitio Web Profesional multipágina responsivo</li>
+                        <li>5 Correos Profesionales (@tudominio.com)</li>
+                        <li>Dominio + Hosting de alto rendimiento y SSL</li>
+                        <li>Catálogo Digital autoadministrable</li>
+                        <li>Chatbot de WhatsApp para atención inicial</li>
+                        <li>3 Soportes y actualizaciones mensuales</li>
+                    </ul>
+                    <a
+                        href="https://wa.me/573144290830?text=Hola%20DCEdwin,%20quisiera%20contratar%20el%20Plan%20Empresarial%20(Mensual%20-%20$80%20USD/mes)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="boton btn-emp plan-cta"
+                        data-plan-name="Plan Empresarial"
+                        data-monthly-price="$80 USD/mes"
+                        data-yearly-price="$750 USD/año">
+                        <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                        Contratar Plan
+                    </a>
+                </div>
+            </article>
+
+            <!-- PLAN CORPORACIÓN -->
+            <article class="plan">
+                <div class="plan-header corp">
+                    <div class="nombre">PLAN CORPORACIÓN</div>
+                    <p class="plan-desc">Arquitectura a medida, Agentes IA y dashboards ejecutivos</p>
+                    <div class="precio">
+                        Personalizado
+                    </div>
+                    <div class="precio-sub">
+                        Cotización según alcance, integraciones y volumen
+                    </div>
+                </div>
+                <div class="contenido">
+                    <ul>
+                        <li>Sitio Web, AppSheet o Dashboard a medida</li>
+                        <li>Correos Profesionales ilimitados</li>
+                        <li>Infraestructura Cloud / NAS dedicado + SSL</li>
+                        <li>Agente IA Conversacional entrenado con tu empresa</li>
+                        <li>Automatización de flujos y soporte prioritario</li>
+                    </ul>
+                    <a
+                        href="https://wa.me/573144290830?text=Hola%20DCEdwin,%20quisiera%20cotizar%20el%20Plan%20Corporaci%C3%B3n%20a%20medida"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="boton btn-corp plan-cta"
+                        data-plan-name="Plan Corporación"
+                        data-custom="true">
+                        <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                        Contáctanos por WhatsApp
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <p class="currency-note">
+            Precios expresados en USD. Aceptamos pagos en pesos colombianos (COP al TRM del día) o transferencias internacionales. Todos los planes incluyen configuración inicial y acompañamiento.
+        </p>
+
+        <!-- FAQ Section -->
+        <section class="faq-section" aria-labelledby="faqTitle">
+            <h2 id="faqTitle">Preguntas Frecuentes</h2>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>¿En cuánto tiempo entregan mi sitio web?</summary>
+                    <p>El Plan Profesional se entrega entre 5 y 7 días hábiles una vez recibidos los textos e imágenes base. El Plan Empresarial toma entre 10 y 15 días hábiles según el tamaño del catálogo.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Qué incluye el dominio, hosting y mantenimiento?</summary>
+                    <p>Nos encargamos del registro o conexión de tu dominio (.com o .co), certificado de seguridad SSL (HTTPS), copias de respaldo, monitoreo y los cambios de contenido mensuales incluidos en tu plan.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Puedo pagar en pesos colombianos (COP)?</summary>
+                    <p>Sí. Puedes pagar mediante transferencia bancaria / Nequi / Bancolombia en pesos colombianos convertidos al TRM vigente, o en dólares si te encuentras en el exterior.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Cuál es la diferencia entre Chatbot WhatsApp y Agente IA?</summary>
+                    <p>El Chatbot del Plan Empresarial guía al cliente mediante flujos estructurados de preguntas y derivación rápida. El Agente IA del Plan Corporación utiliza modelos de lenguaje avanzados para responder consultas abiertas, cotizar y conectar datos internos.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Puedo cambiar de plan mensual a anual o escalar más adelante?</summary>
+                    <p>Sí, puedes actualizar de plan en cualquier momento pagando únicamente la diferencia o cambiando tu ciclo a facturación anual para acceder al descuento.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <strong style="color:#ffffff;">DCEdwin Digital</strong> · Ibagué, Tolima, Colombia · <a href="mailto:digital@dcedwin.com" style="color:var(--cyan);text-decoration:none;">digital@dcedwin.com</a>
+            </div>
+            <div class="social-row">
+                <a href="https://wa.me/573144290830" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="WhatsApp">
+                    <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram">
+                    <svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook">
+                    <svg aria-hidden="true"><use href="#icon-facebook"/></svg>
+                    <span>Facebook</span>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 DCEdwin Digital. Todos los derechos reservados.</p>
+            <div class="footer-legal">
+                <button type="button" data-legal="privacy">Política de Privacidad</button>
+                <button type="button" data-legal="terms">Términos y Condiciones</button>
+                <button type="button" data-legal="notice">Aviso Legal</button>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="legalModalTitle">Información Legal</h3>
+                <button type="button" class="modal-close" id="closeLegalBtn" aria-label="Cerrar">&times;</button>
+            </div>
+            <p id="legalModalBody" style="color:#cbd5e1;font-size:0.95rem;"></p>
+        </div>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        menuToggle.addEventListener('click', () => {
+            const open = mobileNav.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(open));
+        });
+
+        function changeBilling(type) {
+            const btnMonthly = document.getElementById('btnMonthly');
+            const btnYearly = document.getElementById('btnYearly');
+            const isMonthly = type === 'monthly';
+
+            btnMonthly.classList.toggle('active', isMonthly);
+            btnMonthly.setAttribute('aria-pressed', String(isMonthly));
+            btnYearly.classList.toggle('active', !isMonthly);
+            btnYearly.setAttribute('aria-pressed', String(!isMonthly));
+
+            document.querySelectorAll('.precio[data-monthly]').forEach(price => {
+                const value = isMonthly ? price.dataset.monthly : price.dataset.yearly;
+                const periodLabel = isMonthly ? '/mes' : '/año';
+                price.innerHTML = `$${value} <span class="currency">USD</span> <span class="period">${periodLabel}</span>`;
+
+                const sub = price.parentElement.querySelector('.precio-sub');
+                if (sub) {
+                    sub.textContent = isMonthly ? sub.dataset.subMonthly : sub.dataset.subYearly;
+                }
+            });
+
+            document.querySelectorAll('.plan-cta').forEach(link => {
+                if (link.dataset.custom === 'true') {
+                    const cycleText = isMonthly ? 'Mensual' : 'Anual';
+                    const msg = `Hola DCEdwin, quisiera cotizar el Plan Corporación a medida (facturación ${cycleText})`;
+                    link.href = `https://wa.me/573144290830?text=${encodeURIComponent(msg)}`;
+                    return;
+                }
+                const planName = link.dataset.planName;
+                const priceText = isMonthly ? link.dataset.monthlyPrice : link.dataset.yearlyPrice;
+                const cycleText = isMonthly ? 'Mensual' : 'Anual';
+                const msg = `Hola DCEdwin, quisiera contratar el ${planName} (${cycleText} - ${priceText})`;
+                link.href = `https://wa.me/573144290830?text=${encodeURIComponent(msg)}`;
+            });
+        }
+
+        const legalModal = document.getElementById('legalModal');
+        const legalTitle = document.getElementById('legalModalTitle');
+        const legalBody = document.getElementById('legalModalBody');
+        const legalContent = {
+            privacy: {
+                title: 'Política de Privacidad',
+                body: 'DCEdwin Digital utiliza los datos compartidos por WhatsApp o correo electrónico exclusivamente para gestionar cotizaciones y soporte contratado. No comercializamos información personal.'
+            },
+            terms: {
+                title: 'Términos y Condiciones',
+                body: 'Los planes mensuales y anuales cubren diseño inicial, hosting gestionado, dominio y soporte acordado. Los valores anuales aplican descuento por pago anticipado de 12 meses.'
+            },
+            notice: {
+                title: 'Aviso Legal',
+                body: 'DCEdwin — Ingeniería Civil y Soluciones Digitales. Ibagué, Tolima, Colombia. Contacto: digital@dcedwin.com | +57 314 429 0830.'
+            }
+        };
+
+        document.querySelectorAll('[data-legal]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = legalContent[btn.dataset.legal];
+                if (!item) return;
+                legalTitle.textContent = item.title;
+                legalBody.textContent = item.body;
+                legalModal.classList.add('open');
+            });
+        });
+
+        document.getElementById('closeLegalBtn').addEventListener('click', () => legalModal.classList.remove('open'));
+        legalModal.addEventListener('click', (e) => {
+            if (e.target === legalModal) legalModal.classList.remove('open');
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') legalModal.classList.remove('open');
+        });
+    </script>
 </body>
 </html>
