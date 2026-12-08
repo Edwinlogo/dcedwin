@@ -99,153 +99,6 @@
             border: 0;
         }
 
-        /* Top Brand & Direct Contact Bar */
-        .top-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 200;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 0.7rem 1.5rem;
-            background: rgba(11, 17, 32, 0.78);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .brand-lockup {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            min-width: 0;
-        }
-
-        .brand-badge {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: #ffffff;
-            color: #0f172a;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 0.95rem;
-            letter-spacing: -0.5px;
-            flex-shrink: 0;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-        }
-
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        .brand-name {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.15;
-        }
-
-        .brand-tagline {
-            font-size: 0.78rem;
-            color: rgba(248, 250, 252, 0.78);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .top-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            flex-shrink: 0;
-        }
-
-        .top-link {
-            color: #e2e8f0;
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.45rem 0.9rem;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            background: rgba(255, 255, 255, 0.06);
-            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .top-link:hover,
-        .top-link:focus-visible {
-            background: rgba(255, 255, 255, 0.16);
-            border-color: rgba(255, 255, 255, 0.4);
-            transform: translateY(-1px);
-            outline: none;
-        }
-
-        .social-icon-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-            text-decoration: none;
-        }
-
-        .social-icon-btn svg {
-            width: 20px;
-            height: 20px;
-            display: block;
-        }
-
-        .social-icon-btn:hover,
-        .social-icon-btn:focus-visible {
-            transform: translateY(-2px);
-            background: rgba(255, 255, 255, 0.18);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-            outline: 2px solid #38bdf8;
-            outline-offset: 2px;
-        }
-
-        .top-wa-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.45rem 0.95rem;
-            border-radius: 999px;
-            background: #25D366;
-            color: #052e16;
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-decoration: none;
-            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.32);
-            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .top-wa-cta svg {
-            width: 19px;
-            height: 19px;
-            flex-shrink: 0;
-        }
-
-        .top-wa-cta:hover,
-        .top-wa-cta:focus-visible {
-            transform: translateY(-1px);
-            filter: brightness(1.06);
-            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45);
-            outline: 2px solid #ffffff;
-            outline-offset: 2px;
-        }
-
         /* Main Split Layout */
         .container {
             display: flex;
@@ -261,7 +114,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 5.5rem 2.5rem 3rem;
+            padding: 2.5rem;
             position: relative;
             overflow: hidden;
             transition: flex 0.45s cubic-bezier(0.23, 1, 0.32, 1), filter 0.3s ease;
@@ -308,22 +161,22 @@
         }
 
         .division-icon {
-            width: 74px;
-            height: 74px;
-            border-radius: 22px;
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1.35rem;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            margin-bottom: 1.25rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
             transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
         .division-icon svg {
-            width: 38px;
-            height: 38px;
+            width: 34px;
+            height: 34px;
             color: #ffffff;
         }
 
@@ -331,131 +184,56 @@
             transform: translateY(-4px) scale(1.06);
         }
 
-        .division-kicker {
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            padding: 0.3rem 0.85rem;
-            border-radius: 999px;
-            margin-bottom: 0.85rem;
-            background: rgba(0, 0, 0, 0.24);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-        }
-
-        .digital .division-kicker {
-            color: #a7f3d0;
-        }
-
-        .constructor .division-kicker {
-            color: #fed7aa;
-        }
-
         .title {
-            font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+            font-size: clamp(2rem, 3.8vw, 3.2rem);
             font-weight: 800;
-            letter-spacing: 0.03em;
-            margin-bottom: 0.65rem;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.6rem;
             line-height: 1.08;
         }
 
         .subtitle {
-            font-size: 1.05rem;
-            line-height: 1.5;
+            font-size: 1rem;
+            line-height: 1.45;
             color: var(--text-muted);
-            margin-bottom: 1.35rem;
-            max-width: 380px;
-        }
-
-        .pillars-list {
-            list-style: none;
-            display: grid;
-            gap: 0.55rem;
-            width: 100%;
-            max-width: 360px;
-            margin-bottom: 1.4rem;
-            text-align: left;
-        }
-
-        .pillars-list li {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.55rem 0.9rem;
-            border-radius: 12px;
-            background: rgba(15, 23, 42, 0.28);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            font-size: 0.92rem;
-            font-weight: 500;
-            color: #f8fafc;
-        }
-
-        .pillars-list li .bullet-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .digital .bullet-dot {
-            background: var(--digital-accent);
-            box-shadow: 0 0 8px var(--digital-accent);
-        }
-
-        .constructor .bullet-dot {
-            background: var(--constructor-accent);
-            box-shadow: 0 0 8px var(--constructor-accent);
-        }
-
-        .synergy-note {
-            font-size: 0.84rem;
-            color: rgba(248, 250, 252, 0.85);
-            margin-bottom: 1.35rem;
-            padding: 0.45rem 0.9rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px dashed rgba(255, 255, 255, 0.25);
-        }
-
-        .panel-actions {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+            max-width: 320px;
+            font-weight: 400;
         }
 
         .panel-cta {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.55rem;
-            padding: 0.9rem 1.85rem;
+            gap: 0.5rem;
+            padding: 0.8rem 1.75rem;
             border-radius: 999px;
             font-weight: 700;
-            font-size: 0.98rem;
+            font-size: 0.92rem;
+            letter-spacing: 0.02em;
             text-decoration: none;
             transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
         }
 
         .panel-cta svg {
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             transition: transform 0.25s ease;
         }
 
         .digital .panel-cta {
             background: #ffffff;
             color: #064e3b;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
         }
 
         .constructor .panel-cta {
             background: linear-gradient(135deg, #fb923c, #ea580c);
             color: #ffffff;
-            box-shadow: 0 10px 26px rgba(234, 88, 12, 0.35);
+            box-shadow: 0 10px 26px rgba(234, 88, 12, 0.32);
         }
 
-        /* Stretched link makes the entire card clickable while preserving valid HTML for secondary links */
+        /* Stretched link makes the entire card clickable */
         .stretched-link::after {
             content: '';
             position: absolute;
@@ -476,28 +254,6 @@
 
         .option:hover .panel-cta svg {
             transform: translateX(3px);
-        }
-
-        .panel-secondary-link {
-            position: relative;
-            z-index: 3;
-            color: #f8fafc;
-            font-size: 0.88rem;
-            font-weight: 600;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-            text-decoration-color: rgba(255, 255, 255, 0.45);
-            padding: 0.25rem 0.5rem;
-            border-radius: 6px;
-            transition: color 0.2s ease, text-decoration-color 0.2s ease;
-        }
-
-        .panel-secondary-link:hover,
-        .panel-secondary-link:focus-visible {
-            color: #ffffff;
-            text-decoration-color: #ffffff;
-            outline: 2px solid #ffffff;
-            outline-offset: 2px;
         }
 
         /* Center Radial Menu */
@@ -533,25 +289,16 @@
             border: none;
             border-radius: 50%;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 1.8rem;
+            font-size: 1.85rem;
             font-weight: 800;
+            letter-spacing: -0.02em;
             cursor: pointer;
             position: relative;
             z-index: 2;
             transition: background 0.25s ease, transform 0.25s ease;
             line-height: 1;
-        }
-
-        .logo-hint {
-            font-size: 0.55rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #cbd5e1;
-            margin-top: 2px;
         }
 
         .logo:hover,
@@ -685,67 +432,72 @@
 
         /* Mobile Responsive */
         @media (max-width: 768px) {
-            .top-bar {
-                padding: 0.65rem 1rem;
-            }
-
-            .brand-tagline {
-                display: none;
-            }
-
-            .top-link {
-                display: none;
-            }
-
-            .top-wa-cta span {
-                display: none;
-            }
-
-            .top-wa-cta {
-                padding: 0.45rem;
-                width: 36px;
-                height: 36px;
-                justify-content: center;
-            }
-
             .container {
                 flex-direction: column;
-                height: auto;
-                padding-top: 58px;
+                height: 100vh;
+                height: 100dvh;
+                min-height: 100vh;
+                min-height: 100dvh;
             }
 
             .option {
-                min-height: 46vh;
-                padding: 2.5rem 1.5rem;
+                flex: 1 1 50%;
+                min-height: 0;
+                padding: 1.75rem 1.5rem;
             }
 
             .digital {
-                padding-bottom: 4.5rem;
+                padding-bottom: 3.75rem;
             }
 
             .constructor {
-                padding-top: 4.5rem;
+                padding-top: 3.75rem;
+            }
+
+            .division-icon {
+                width: 54px;
+                height: 54px;
+                border-radius: 16px;
+                margin-bottom: 0.85rem;
+            }
+
+            .division-icon svg {
+                width: 28px;
+                height: 28px;
+            }
+
+            .title {
+                font-size: clamp(1.75rem, 7vw, 2.25rem);
+                margin-bottom: 0.4rem;
+            }
+
+            .subtitle {
+                font-size: 0.92rem;
+                margin-bottom: 1.15rem;
+            }
+
+            .panel-cta {
+                padding: 0.7rem 1.45rem;
+                font-size: 0.88rem;
             }
 
             .logo-container {
-                position: relative;
-                top: auto;
-                left: auto;
-                transform: none;
-                align-self: center;
-                margin: -48px 0;
-                width: 96px;
-                height: 96px;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 92px;
+                height: 92px;
             }
 
             .logo-container:hover {
-                transform: scale(1.06);
+                transform: translate(-50%, -50%) scale(1.06);
             }
 
             .logo {
-                width: 72px;
-                height: 72px;
-                font-size: 1.5rem;
+                width: 70px;
+                height: 70px;
+                font-size: 1.55rem;
             }
 
             .dropdown-menu {
@@ -855,30 +607,6 @@
         </symbol>
     </svg>
 
-    <!-- Persistent Top Bar -->
-    <header class="top-bar">
-        <div class="brand-lockup">
-            <span class="brand-badge" aria-hidden="true">DC</span>
-            <div class="brand-text">
-                <span class="brand-name">DCEdwin</span>
-                <span class="brand-tagline">Ingeniería Civil &amp; Tecnología Aplicada · Ibagué, Tolima</span>
-            </div>
-        </div>
-        <nav class="top-actions" aria-label="Accesos directos">
-            <a href="./digital/Price.html" class="top-link">Planes Digitales</a>
-            <a href="https://www.instagram.com/dcedwinco" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram oficial de DCEdwin" title="Instagram">
-                <svg aria-hidden="true"><use href="#icon-instagram"/></svg>
-            </a>
-            <a href="https://www.facebook.com/dcEdwinCo/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook oficial de DCEdwin" title="Facebook">
-                <svg aria-hidden="true"><use href="#icon-facebook"/></svg>
-            </a>
-            <a href="https://wa.me/573144290830?text=Hola%20DCEdwin,%20me%20interesa%20recibir%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener noreferrer" class="top-wa-cta" aria-label="Escribenos por WhatsApp" title="WhatsApp +57 314 429 0830">
-                <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-                <span>WhatsApp</span>
-            </a>
-        </nav>
-    </header>
-
     <main class="container">
         <h1 class="sr-only">DCEdwin — Ingeniería Civil, Construcción Campestre y Soluciones Digitales con Inteligencia Artificial</h1>
 
@@ -889,30 +617,19 @@
                 <div class="division-icon" aria-hidden="true">
                     <svg><use href="#icon-digital"/></svg>
                 </div>
-                <span class="division-kicker">División Tecnológica</span>
                 <h2 class="title">DIGITAL</h2>
-                <p class="subtitle">Agentes de IA, Desarrollo Web, Dashboards en tiempo real y Modelado 3D</p>
-                <ul class="pillars-list">
-                    <li><span class="bullet-dot" aria-hidden="true"></span>Agentes IA &amp; Chatbots 24/7 por WhatsApp</li>
-                    <li><span class="bullet-dot" aria-hidden="true"></span>Sitios Web, Apps &amp; Dashboards de Control</li>
-                    <li><span class="bullet-dot" aria-hidden="true"></span>Modelado 3D, Nube Privada &amp; Soporte</li>
-                </ul>
-                <div class="synergy-note">Automatización y analítica aplicada a empresas y constructoras</div>
-                <div class="panel-actions">
-                    <a href="./digital/" class="panel-cta stretched-link">
-                        Explorar Soluciones Digitales
-                        <svg aria-hidden="true"><use href="#icon-arrow"/></svg>
-                    </a>
-                    <a href="./digital/Price.html" class="panel-secondary-link">Ver planes web desde $55 USD</a>
-                </div>
+                <p class="subtitle">IA, Desarrollo Web &amp; Modelado 3D</p>
+                <a href="./digital/" class="panel-cta stretched-link">
+                    Explorar
+                    <svg aria-hidden="true"><use href="#icon-arrow"/></svg>
+                </a>
             </div>
         </article>
 
         <!-- Center Radial Contact Hub -->
         <div class="logo-container" id="logoContainer">
-            <button type="button" class="logo" id="logoTrigger" aria-expanded="false" aria-controls="radialMenu" aria-label="Abrir menú rápido de contacto DCEdwin">
+            <button type="button" class="logo" id="logoTrigger" aria-expanded="false" aria-controls="radialMenu" aria-label="Abrir menú rápido de DCEdwin">
                 <span>DC</span>
-                <span class="logo-hint">Contacto</span>
             </button>
             <div class="dropdown-menu" id="radialMenu" role="region" aria-label="Canales de contacto directo">
                 <a href="https://wa.me/573144290830" target="_blank" rel="noopener noreferrer" class="dropdown-item" aria-label="Contactar por WhatsApp" title="WhatsApp +57 314 429 0830">
@@ -949,22 +666,12 @@
                 <div class="division-icon" aria-hidden="true">
                     <svg><use href="#icon-constructor"/></svg>
                 </div>
-                <span class="division-kicker">Ingeniería Civil &amp; Obras</span>
                 <h2 class="title">CONSTRUCTOR</h2>
-                <p class="subtitle">Construcción campestre, diseño estructural, topografía 3D y presupuestos precisos</p>
-                <ul class="pillars-list">
-                    <li><span class="bullet-dot" aria-hidden="true"></span>Escaneo 3D, Topografía &amp; Presupuestos de Obra</li>
-                    <li><span class="bullet-dot" aria-hidden="true"></span>Cálculo Estructural &amp; Renders Arquitectónicos</li>
-                    <li><span class="bullet-dot" aria-hidden="true"></span>Viviendas Campestres &amp; Trámite de Licencias</li>
-                </ul>
-                <div class="synergy-note">Obras ejecutadas con control digital y precisión BIM</div>
-                <div class="panel-actions">
-                    <a href="./constructor/" class="panel-cta stretched-link">
-                        Explorar Ingeniería &amp; Obras
-                        <svg aria-hidden="true"><use href="#icon-arrow"/></svg>
-                    </a>
-                    <a href="https://wa.me/573144290830?text=Hola%20DCEdwin%20Constructor,%20deseo%20cotizar%20un%20proyecto%20de%20ingenier%C3%ADa%20o%20construcci%C3%B3n" target="_blank" rel="noopener noreferrer" class="panel-secondary-link">Cotizar obra por WhatsApp</a>
-                </div>
+                <p class="subtitle">Ingeniería Civil, Topografía 3D &amp; Obra</p>
+                <a href="./constructor/" class="panel-cta stretched-link">
+                    Explorar
+                    <svg aria-hidden="true"><use href="#icon-arrow"/></svg>
+                </a>
             </div>
         </article>
     </main>
